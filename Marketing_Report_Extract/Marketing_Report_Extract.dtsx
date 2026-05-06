@@ -1,0 +1,1230 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="6/14/2021 3:27:24 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="INFOSYS-ED02"
+  DTS:CreatorName="IMPACCOMPANIES\Harshitha.mahadev"
+  DTS:DTSID="{7A373417-C3DD-40D3-AC35-560D4F32E62D}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.4055.4"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Marketing_Report_Extract"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="1"
+  DTS:VersionBuild="42"
+  DTS:VersionGUID="{67A1CF6F-50C7-4BE7-83D4-A92AACE4301F}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[MTG_Empower]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{8638b34a-8021-4e0b-9b71-1949c452d635}"
+      DTS:ObjectName="MTG_Empower">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::Empower_ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=MortgageDBProd;Initial Catalog=MTG_EMPOWER;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Marketing_Report_Extract-{8638b34a-8021-4e0b-9b71-1949c452d635}MTG_Empower;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Velocify_Data]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{30F26C50-C7D7-4714-A1B4-67B6DD04C91C}"
+      DTS:ObjectName="Velocify_Data">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::Velocify_ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=ccm-smh-sql-03.ccm.local;Initial Catalog=Velocify_Data;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Marketing_Report_Extract-{30F26C50-C7D7-4714-A1B4-67B6DD04C91C}Velocify_Data;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Data Flow Task Get Empower Teams"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{8A830766-0C06-43CD-9F82-E10DF8947553}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Data Flow Task Get Empower Teams"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[EmpowerTeams]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Velocify_Data]"
+                  connectionManagerRefId="Package.ConnectionManagers[Velocify_Data]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TEAM_ID]"
+                      cachedDataType="i4"
+                      cachedName="TEAM_ID"
+                      externalMetadataColumnId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TEAM_ID]"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM_ID]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PARENT_ID]"
+                      cachedDataType="numeric"
+                      cachedName="PARENT_ID"
+                      cachedPrecision="4"
+                      externalMetadataColumnId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PARENT_ID]"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[PARENT_ID]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TEAM_MANAGER_ID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="40"
+                      cachedName="TEAM_MANAGER_ID"
+                      externalMetadataColumnId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TEAM_MANAGER_ID]"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM_MANAGER_ID]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TEAM_NAME]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="TEAM_NAME"
+                      externalMetadataColumnId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TEAM_NAME]"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM_NAME]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TEAM_TYPE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="40"
+                      cachedName="TEAM_TYPE"
+                      externalMetadataColumnId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TEAM_TYPE]"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM_TYPE]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MANAGER_EFFECTIVE_DATE]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="MANAGER_EFFECTIVE_DATE"
+                      externalMetadataColumnId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MANAGER_EFFECTIVE_DATE]"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[MANAGER_EFFECTIVE_DATE]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[USER_ID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="40"
+                      cachedName="USER_ID"
+                      externalMetadataColumnId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[USER_ID]"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[USER_ID]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TEAM_MEMBER_EFFECTIVE_DATE]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="TEAM_MEMBER_EFFECTIVE_DATE"
+                      externalMetadataColumnId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TEAM_MEMBER_EFFECTIVE_DATE]"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM_MEMBER_EFFECTIVE_DATE]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[POINTS_ADJUSTMENT_DATE]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="POINTS_ADJUSTMENT_DATE"
+                      externalMetadataColumnId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[POINTS_ADJUSTMENT_DATE]"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[POINTS_ADJUSTMENT_DATE]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TEAM_ID]"
+                      dataType="i4"
+                      name="TEAM_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PARENT_ID]"
+                      dataType="numeric"
+                      name="PARENT_ID"
+                      precision="4" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TEAM_MANAGER_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      name="TEAM_MANAGER_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TEAM_NAME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="TEAM_NAME" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TEAM_TYPE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      name="TEAM_TYPE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MANAGER_EFFECTIVE_DATE]"
+                      dataType="dbTimeStamp2"
+                      name="MANAGER_EFFECTIVE_DATE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[USER_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      name="USER_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TEAM_MEMBER_EFFECTIVE_DATE]"
+                      dataType="dbTimeStamp2"
+                      name="TEAM_MEMBER_EFFECTIVE_DATE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[POINTS_ADJUSTMENT_DATE]"
+                      dataType="dbTimeStamp2"
+                      name="POINTS_ADJUSTMENT_DATE" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task Get Empower Teams\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">Select  
+	 T.TEAM_ID
+	,T.PARENT_ID
+	,T.TEAM_MANAGER_ID
+	,T.TEAM_NAME
+	,T.TEAM_TYPE
+	,T.MANAGER_EFFECTIVE_DATE
+	,TM.USER_ID
+	,TM.TEAM_MEMBER_EFFECTIVE_DATE
+	,TM.POINTS_ADJUSTMENT_DATE
+from MTG_EMPOWER.EMPOWER.U_CASHCALL_TEAMS T
+Join MTG_EMPOWER.EMPOWER.U_CASHCALL_TEAM_MEMBERS TM on T.TEAM_ID = TM.TEAM_ID</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[MTG_Empower]"
+                  connectionManagerRefId="Package.ConnectionManagers[MTG_Empower]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM_ID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TEAM_ID]"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM_ID]"
+                      name="TEAM_ID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[PARENT_ID]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PARENT_ID]"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[PARENT_ID]"
+                      name="PARENT_ID"
+                      precision="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM_MANAGER_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TEAM_MANAGER_ID]"
+                      length="40"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM_MANAGER_ID]"
+                      name="TEAM_MANAGER_ID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM_NAME]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TEAM_NAME]"
+                      length="255"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM_NAME]"
+                      name="TEAM_NAME"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM_TYPE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TEAM_TYPE]"
+                      length="40"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM_TYPE]"
+                      name="TEAM_TYPE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[MANAGER_EFFECTIVE_DATE]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MANAGER_EFFECTIVE_DATE]"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[MANAGER_EFFECTIVE_DATE]"
+                      name="MANAGER_EFFECTIVE_DATE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[USER_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[USER_ID]"
+                      length="40"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[USER_ID]"
+                      name="USER_ID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM_MEMBER_EFFECTIVE_DATE]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TEAM_MEMBER_EFFECTIVE_DATE]"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM_MEMBER_EFFECTIVE_DATE]"
+                      name="TEAM_MEMBER_EFFECTIVE_DATE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[POINTS_ADJUSTMENT_DATE]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[POINTS_ADJUSTMENT_DATE]"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].Columns[POINTS_ADJUSTMENT_DATE]"
+                      name="POINTS_ADJUSTMENT_DATE"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TEAM_ID]"
+                      dataType="i4"
+                      name="TEAM_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PARENT_ID]"
+                      dataType="numeric"
+                      name="PARENT_ID"
+                      precision="4" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TEAM_MANAGER_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      name="TEAM_MANAGER_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TEAM_NAME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="TEAM_NAME" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TEAM_TYPE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      name="TEAM_TYPE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MANAGER_EFFECTIVE_DATE]"
+                      dataType="dbTimeStamp2"
+                      name="MANAGER_EFFECTIVE_DATE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[USER_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      name="USER_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TEAM_MEMBER_EFFECTIVE_DATE]"
+                      dataType="dbTimeStamp2"
+                      name="TEAM_MEMBER_EFFECTIVE_DATE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[POINTS_ADJUSTMENT_DATE]"
+                      dataType="dbTimeStamp2"
+                      name="POINTS_ADJUSTMENT_DATE" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TEAM_ID]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TEAM_ID]"
+                      name="TEAM_ID" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PARENT_ID]"
+                      dataType="numeric"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PARENT_ID]"
+                      name="PARENT_ID"
+                      precision="4" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TEAM_MANAGER_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TEAM_MANAGER_ID]"
+                      name="TEAM_MANAGER_ID" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TEAM_NAME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TEAM_NAME]"
+                      name="TEAM_NAME" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TEAM_TYPE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TEAM_TYPE]"
+                      name="TEAM_TYPE" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MANAGER_EFFECTIVE_DATE]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MANAGER_EFFECTIVE_DATE]"
+                      name="MANAGER_EFFECTIVE_DATE" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[USER_ID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[USER_ID]"
+                      name="USER_ID" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TEAM_MEMBER_EFFECTIVE_DATE]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TEAM_MEMBER_EFFECTIVE_DATE]"
+                      name="TEAM_MEMBER_EFFECTIVE_DATE" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[POINTS_ADJUSTMENT_DATE]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[POINTS_ADJUSTMENT_DATE]"
+                      name="POINTS_ADJUSTMENT_DATE" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Data Flow Task Get Empower Teams.Paths[OLE DB Source Output]"
+              endId="Package\Data Flow Task Get Empower Teams\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Data Flow Task Get Empower Teams\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Marketing_Campaign_Dashboard_Extract"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{5C9C7FD7-5D93-41ED-907E-BAAAAA2E2C63}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Marketing_Campaign_Dashboard_Extract"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"
+---------------------------------------
+--Aggregate extract
+---------------------------------------
+if object_id('tempdb..#Aggregate') is not null
+drop table #Aggregate;
+SELECT [AsOfDate] as AS_OF_DATE      
+
+         -- Monday of the week of LEAD_DT as the LEAD_DT_START
+         ,dateadd(wk,datediff(wk,0,PrevDay),0) as LEAD_DT_START
+         -- Following Sunday of the week of LEAD_DT as the LEAD_DT_END
+         ,dateadd(wk,datediff(wk,0,PrevDay),6) as LEAD_DT_END
+         ,'W' as AGG_LVL
+         ,[CampaignSource] as [SOURCE]
+         ,[CampaignMedium] as [MEDIUM]
+         ,case WHEN [CampaignSource] = 'Organic' then 'Organic' when [CampaignSource]='Undefined' then 'Not Defined'  else 'Non Organic' END as Organic_Ind
+         ,count([leadId])  as LEAD_COUNT
+         ,sum([Contact])   as CALL_COUNT
+         ,sum([App])     as APPL_COUNT
+         ,sum([InProc])    as IN_PROGRESS_COUNT
+         ,sum([Locked])    as LOCKED_COUNT
+         ,sum([Funded])    as FUNDED_COUNT
+         ,count(nullif([LoanAmt],0)) as LOAN_AMT_COUNT --to be used for LOAN_AMT_AVG
+         ,count(nullif([Revenue],0)) as REVENUE_COUNT -- to be used for REVENUE_PER_LOAN calc
+         ,SUM([LoanAmt])   as LOAN_AMT_SUM --to be used for LOAN_AMT_AVG
+         ,SUM([Revenue])   as REVENUE_SUM -- to be used for REVENUE_PER_LOAN calc
+         ,1                as [CURRENT_RECORD]
+         ,[AsOfDate]       as [CREATED_DATE]
+         ,RD.CreatedBy     as [CREATED_BY]
+  into #Aggregate
+  FROM (select (dateadd(dY,datediff(dy,0,cast(LeadDt as date)),-1)) as PrevDay,* from [dbo].[Marketing_Report_Dly]) RD
+
+  group by [AsOfDate],
+  [CampaignSource],[CampaignMedium],dateadd(wk,datediff(wk,0,PrevDay),0),dateadd(wk,datediff(wk,0,PrevDay),6),CreatedBy
+
+---------------------------------------
+--Marketing_Campaign_Dashboard extract
+---------------------------------------
+
+  INSERT into Velocify_Data.[dbo].[Marketing_Campaign_Dashboard]
+ ([AS_OF_DATE]
+           ,[LEAD_DT_START]
+           ,[LEAD_DT_END]
+           ,[AGG_LVL]
+           ,[SOURCE]
+           ,[MEDIUM]
+           ,[ORGANIC_IND]
+           ,[SPEND_AMT]
+           ,[LEAD_COUNT]
+           ,[CALL_COUNT]
+           ,[APPL_COUNT]
+           ,[IN_PROGRESS_COUNT]
+           ,[LOCKED_COUNT]
+           ,[FUNDED_COUNT]
+           ,[LOAN_AMT_COUNT]
+           ,[REVENUE_COUNT]
+           ,[LOAN_AMT_SUM]
+           ,[REVENUE_SUM]
+		   ,[CURRENT_RECORD]
+		   ,[CREATED_DATE]
+		   ,[CREATED_BY])
+select 
+		 AG.AS_OF_DATE
+		,AG.LEAD_DT_START
+		,AG.LEAD_DT_END
+		,AG.AGG_LVL
+		,AG.SOURCE
+		,AG.MEDIUM
+		,AG.Organic_Ind
+		,ISNULL(SD.Spend,0) as SPEND_AMT
+		,AG.LEAD_COUNT
+		,AG.CALL_COUNT
+		,AG.APPL_COUNT
+		,AG.IN_PROGRESS_COUNT
+		,AG.LOCKED_COUNT
+		,AG.FUNDED_COUNT
+		,AG.LOAN_AMT_COUNT 
+		,AG.REVENUE_COUNT
+		,AG.LOAN_AMT_SUM 
+		,AG.REVENUE_SUM 
+		,AG.[CURRENT_RECORD]
+		,AG.[CREATED_DATE]
+		,AG.[CREATED_BY]
+FROM #Aggregate AG
+LEFT JOIN Marketing_Spend_Details SD on AG.SOURCE= SD.Source 
+and AG.MEDIUM=SD.Medium 
+and AG.LEAD_DT_START=SD.Start_Date 
+and AG.LEAD_DT_END=SD.End_Date
+
+ "</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{30F26C50-C7D7-4714-A1B4-67B6DD04C91C}"
+          SQLTask:SqlStatementSource="&#xA;---------------------------------------&#xA;--Aggregate extract&#xA;---------------------------------------&#xA;if object_id('tempdb..#Aggregate') is not null&#xA;drop table #Aggregate;&#xA;SELECT [AsOfDate] as AS_OF_DATE      &#xA;&#xA;         -- Monday of the week of LEAD_DT as the LEAD_DT_START&#xA;         ,dateadd(wk,datediff(wk,0,PrevDay),0) as LEAD_DT_START&#xA;         -- Following Sunday of the week of LEAD_DT as the LEAD_DT_END&#xA;         ,dateadd(wk,datediff(wk,0,PrevDay),6) as LEAD_DT_END&#xA;         ,'W' as AGG_LVL&#xA;         ,[CampaignSource] as [SOURCE]&#xA;         ,[CampaignMedium] as [MEDIUM]&#xA;         ,case WHEN [CampaignSource] = 'Organic' then 'Organic' when [CampaignSource]='Undefined' then 'Not Defined'  else 'Non Organic' END as Organic_Ind&#xA;         ,count([leadId])  as LEAD_COUNT&#xA;         ,sum([Contact])   as CALL_COUNT&#xA;         ,sum([App])     as APPL_COUNT&#xA;         ,sum([InProc])    as IN_PROGRESS_COUNT&#xA;         ,sum([Locked])    as LOCKED_COUNT&#xA;         ,sum([Funded])    as FUNDED_COUNT&#xA;         ,count(nullif([LoanAmt],0)) as LOAN_AMT_COUNT --to be used for LOAN_AMT_AVG&#xA;         ,count(nullif([Revenue],0)) as REVENUE_COUNT -- to be used for REVENUE_PER_LOAN calc&#xA;         ,SUM([LoanAmt])   as LOAN_AMT_SUM --to be used for LOAN_AMT_AVG&#xA;         ,SUM([Revenue])   as REVENUE_SUM -- to be used for REVENUE_PER_LOAN calc&#xA;         ,1                as [CURRENT_RECORD]&#xA;         ,[AsOfDate]       as [CREATED_DATE]&#xA;         ,RD.CreatedBy     as [CREATED_BY]&#xA;  into #Aggregate&#xA;  FROM (select (dateadd(dY,datediff(dy,0,cast(LeadDt as date)),-1)) as PrevDay,* from [dbo].[Marketing_Report_Dly]) RD&#xA;&#xA;  group by [AsOfDate],&#xA;  [CampaignSource],[CampaignMedium],dateadd(wk,datediff(wk,0,PrevDay),0),dateadd(wk,datediff(wk,0,PrevDay),6),CreatedBy&#xA;&#xA;---------------------------------------&#xA;--Marketing_Campaign_Dashboard extract&#xA;---------------------------------------&#xA;&#xA;  INSERT into Velocify_Data.[dbo].[Marketing_Campaign_Dashboard]&#xA; ([AS_OF_DATE]&#xA;           ,[LEAD_DT_START]&#xA;           ,[LEAD_DT_END]&#xA;           ,[AGG_LVL]&#xA;           ,[SOURCE]&#xA;           ,[MEDIUM]&#xA;           ,[ORGANIC_IND]&#xA;           ,[SPEND_AMT]&#xA;           ,[LEAD_COUNT]&#xA;           ,[CALL_COUNT]&#xA;           ,[APPL_COUNT]&#xA;           ,[IN_PROGRESS_COUNT]&#xA;           ,[LOCKED_COUNT]&#xA;           ,[FUNDED_COUNT]&#xA;           ,[LOAN_AMT_COUNT]&#xA;           ,[REVENUE_COUNT]&#xA;           ,[LOAN_AMT_SUM]&#xA;           ,[REVENUE_SUM]&#xA;&#x9;&#x9;   ,[CURRENT_RECORD]&#xA;&#x9;&#x9;   ,[CREATED_DATE]&#xA;&#x9;&#x9;   ,[CREATED_BY])&#xA;select &#xA;&#x9;&#x9; AG.AS_OF_DATE&#xA;&#x9;&#x9;,AG.LEAD_DT_START&#xA;&#x9;&#x9;,AG.LEAD_DT_END&#xA;&#x9;&#x9;,AG.AGG_LVL&#xA;&#x9;&#x9;,AG.SOURCE&#xA;&#x9;&#x9;,AG.MEDIUM&#xA;&#x9;&#x9;,AG.Organic_Ind&#xA;&#x9;&#x9;,ISNULL(SD.Spend,0) as SPEND_AMT&#xA;&#x9;&#x9;,AG.LEAD_COUNT&#xA;&#x9;&#x9;,AG.CALL_COUNT&#xA;&#x9;&#x9;,AG.APPL_COUNT&#xA;&#x9;&#x9;,AG.IN_PROGRESS_COUNT&#xA;&#x9;&#x9;,AG.LOCKED_COUNT&#xA;&#x9;&#x9;,AG.FUNDED_COUNT&#xA;&#x9;&#x9;,AG.LOAN_AMT_COUNT &#xA;&#x9;&#x9;,AG.REVENUE_COUNT&#xA;&#x9;&#x9;,AG.LOAN_AMT_SUM &#xA;&#x9;&#x9;,AG.REVENUE_SUM &#xA;&#x9;&#x9;,AG.[CURRENT_RECORD]&#xA;&#x9;&#x9;,AG.[CREATED_DATE]&#xA;&#x9;&#x9;,AG.[CREATED_BY]&#xA;FROM #Aggregate AG&#xA;LEFT JOIN Marketing_Spend_Details SD on AG.SOURCE= SD.Source &#xA;and AG.MEDIUM=SD.Medium &#xA;and AG.LEAD_DT_START=SD.Start_Date &#xA;and AG.LEAD_DT_END=SD.End_Date&#xA;&#xA; " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Marketing_Report_Dly_Extract"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{3243091E-CC35-4D95-807C-79FCF7D236E3}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Marketing_Report_Dly_Extract"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"
+Declare @Current_Date datetime;
+set @Current_Date=GETDATE()
+
+--------------------------------------
+--Fetch data from v_MarketingReport
+--------------------------------------
+if object_id('tempdb..#view_Details') is not null
+drop table #view_Details;
+
+Select
+	 [leadId]
+	,[Current Status]
+	,[zip]
+	,[state]
+	,[LoanType]
+	,[RefiPurpose]
+	,[PropertyType]
+	,[OccupancyType]
+	,[campaignId]
+	,[campaignGroup]
+	,[title]
+	,[QFID]
+	,[GCLID]
+	,[Contact]
+	,[InboundContact]
+	,[OutboundContact]
+	,[ContactAttempted]
+	,[App]
+	,[InProc]
+	,[Funded]
+	,[Locked]
+	,[LoanAmt]
+	,Convert(varchar(10),Cast([LeadDt] as date),101) as [LeadDt]
+	,[LeadMth]
+	,[LeadYr]
+	,[AppDt]
+	,[AppMth]
+	,[FundedDt]
+	,[FundedMth]
+	,Case ISNUMERIC([FundedLoanAmt]) when '1' then Cast([FundedLoanAmt]  AS decimal(20,2)) else null end as [FundedLoanAmt]
+	,Case ISNUMERIC([Margin]) when '1' then Cast([Margin]  AS decimal(20,2)) else null end as [Margin]
+	,Case ISNUMERIC([Fees]) when '1' then Cast([Fees]  AS decimal(20,2)) else null end as [Fees]
+	,Case ISNUMERIC([Revenue]) when '1' then Cast([Revenue]  AS decimal(20,2)) else null end as [Revenue]
+	,[LoanTypeId]
+	,[LoanTypeName]
+	,[LoanNumber]
+	,[VelLoanNum]
+into #view_Details
+from Velocify_Data.dbo.V_MarketingReport 
+ "+@[$Project::Where_Clause]+"
+---------------------------------------
+---Fetch agent Details
+---------------------------------------
+if object_id('tempdb..#Agent_Details') is not null
+drop table #Agent_Details;
+
+select * into #Agent_Details from (Select 
+	 L.LeadID
+	,L.AgentID
+	,Agent = A.NameLast + ' ' + A.NameFirst
+	,EmailID = substring(A.Email,0,charindex('@',A.Email))
+	,groupName=case when LSL.groupName='' then NULL else LSL.groupName end
+	,L.statusID
+	,Status = LS.Title
+	,StartDate = Cast(L.ModifyDate as Date)
+	,endDate = lead(Cast(Substring(L.ModifyDate,0,24) as Date)) over (partition by L.LeadID order by Cast(Substring(L.ModifyDate,0,24) as datetime))
+	,CreateDate = Cast(CreateDate as date)
+	,ModifyDate = Cast(Substring(L.ModifyDate,0,24) as datetime)
+	,[Lead Source] = C.Title
+from [Velocify_Data].[dbo].[Lead]  L
+Left Join [Velocify_Data].[dbo].Agent A on  A.AgentId = L.AgentId
+Left Join (Select distinct StatusID,Title from [Velocify_Data].[dbo].LeadStatus) LS on LS.StatusId = L.StatusId
+Left Join (Select distinct LeadID,StatusId,AgentId,GroupID,GroupName from [Velocify_Data].[dbo]._leadStatusLog) LSL on 
+LSL.StatusId = L.StatusId and 
+LSL.agentId=L.AgentId and LSL.LeadID=L.LeadId
+Left Join [Velocify_Data].[dbo].[Campaign] C on C.CampaignId = L.CampaignId
+where
+isDate(Substring(L.ModifyDate,0,24) ) = 1
+ ) A where endDate  is  null 
+
+
+------------------------------------
+--Load Marketing_Report_Dly
+---------------------------------
+
+
+INSERT INTO Velocify_Data.[dbo].[Marketing_Report_Dly]
+			([AsOfDate]
+           ,[leadId]
+           ,[CurrentStatus]
+           ,[zip]
+           ,[state]
+           ,[LoanType]
+           ,[RefiPurpose]
+           ,[PropertyType]
+           ,[OccupancyType]
+           ,[campaignId]
+           ,[campaignGroup]
+           ,[title]
+           ,[QFID]
+           ,[GCLID]
+           ,[Contact]
+           ,[InboundContact]
+           ,[OutboundContact]
+           ,[ContactAttempted]
+           ,[App]
+           ,[InProc]
+           ,[Funded]
+           ,[Locked]
+           ,[LoanAmt]
+           ,[LeadDt]
+           ,[LeadMth]
+           ,[LeadYr]
+           ,[AppDt]
+           ,[AppMth]
+           ,[FundedDt]
+           ,[FundedMth]
+           ,[FundedLoanAmt]
+           ,[Margin]
+           ,[Fees]
+           ,[Revenue]
+           ,[LoanTypeId]
+           ,[LoanTypeName]
+           ,[LoanNumber]
+           ,[VelLoanNum]
+           ,[AgentId]
+           ,[AgentName]
+           ,[GroupName]
+           ,[CampaignSource]
+           ,[CampaignMedium]
+		   ,[CurrentRecord]
+		   ,[CreatedDate]
+		   ,[CreatedBy])
+
+Select distinct
+	 @Current_Date as As_Of_Date
+	,VD.[leadId]
+	,AD.Status as [Current Status]
+	,[zip]
+	,[state]
+	,[LoanType]
+	,[RefiPurpose]
+	,[PropertyType]
+	,[OccupancyType]
+	,[campaignId]
+	,[campaignGroup]
+	,[title]
+	,[QFID]
+	,[GCLID]
+	,[Contact]
+	,[InboundContact]
+	,[OutboundContact]
+	,[ContactAttempted]
+	,[App]
+	,[InProc]
+	,[Funded]
+	,[Locked]
+	,[LoanAmt] 
+	,[LeadDt]
+	,[LeadMth]
+	,[LeadYr]
+	,[AppDt]
+	,[AppMth]
+	,[FundedDt]
+	,[FundedMth]
+	,[FundedLoanAmt]
+	,[Margin]
+	,[Fees]
+	,[Revenue]
+	,[LoanTypeId]
+	,[LoanTypeName]
+	,[LoanNumber]
+	,[VelLoanNum]
+	,AD.AgentId
+	,ISNULL(AD.Agent,'"+@[$Project::NULL_Replace_Val]+"' ) as AgentName
+	,ISNULL(Case when ED.TEAM_NAME is NULL then AD.groupName else ED.TEAM_NAME end,'"+@[$Project::NULL_Replace_Val]+"') as GroupName
+	,ISNULL(CD.Source,'"+@[$Project::NULL_Replace_Val]+"') as CampaignSource
+	,ISNULL(CD.Medium,'"+@[$Project::NULL_Replace_Val]+"') as CampaignMedium
+	,1 as CurrentRecord
+	,@Current_Date as currentDate
+	,'"+@[System::PackageName]+"' as CreatedBy
+from #view_Details VD
+LEFT JOIN #Agent_Details AD on VD.leadId=AD.LeadId
+LEFT JOIN Velocify_Data.dbo.Marketing_Campaign_Details CD on AD.[Lead Source]=CD.Campaign_Name
+LEFT JOIN EmpowerTeams ED on replace(AD.EmailID,'.','')=replace(ED.USER_ID,'.','')"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{30F26C50-C7D7-4714-A1B4-67B6DD04C91C}"
+          SQLTask:SqlStatementSource="&#xA;Declare @Current_Date datetime;&#xA;set @Current_Date=GETDATE()&#xA;&#xA;--------------------------------------&#xA;--Fetch data from v_MarketingReport&#xA;--------------------------------------&#xA;if object_id('tempdb..#view_Details') is not null&#xA;drop table #view_Details;&#xA;&#xA;Select&#xA;&#x9; [leadId]&#xA;&#x9;,[Current Status]&#xA;&#x9;,[zip]&#xA;&#x9;,[state]&#xA;&#x9;,[LoanType]&#xA;&#x9;,[RefiPurpose]&#xA;&#x9;,[PropertyType]&#xA;&#x9;,[OccupancyType]&#xA;&#x9;,[campaignId]&#xA;&#x9;,[campaignGroup]&#xA;&#x9;,[title]&#xA;&#x9;,[QFID]&#xA;&#x9;,[GCLID]&#xA;&#x9;,[Contact]&#xA;&#x9;,[InboundContact]&#xA;&#x9;,[OutboundContact]&#xA;&#x9;,[ContactAttempted]&#xA;&#x9;,[App]&#xA;&#x9;,[InProc]&#xA;&#x9;,[Funded]&#xA;&#x9;,[Locked]&#xA;&#x9;,[LoanAmt]&#xA;&#x9;,Convert(varchar(10),Cast([LeadDt] as date),101) as [LeadDt]&#xA;&#x9;,[LeadMth]&#xA;&#x9;,[LeadYr]&#xA;&#x9;,[AppDt]&#xA;&#x9;,[AppMth]&#xA;&#x9;,[FundedDt]&#xA;&#x9;,[FundedMth]&#xA;&#x9;,Case ISNUMERIC([FundedLoanAmt]) when '1' then Cast([FundedLoanAmt]  AS decimal(20,2)) else null end as [FundedLoanAmt]&#xA;&#x9;,Case ISNUMERIC([Margin]) when '1' then Cast([Margin]  AS decimal(20,2)) else null end as [Margin]&#xA;&#x9;,Case ISNUMERIC([Fees]) when '1' then Cast([Fees]  AS decimal(20,2)) else null end as [Fees]&#xA;&#x9;,Case ISNUMERIC([Revenue]) when '1' then Cast([Revenue]  AS decimal(20,2)) else null end as [Revenue]&#xA;&#x9;,[LoanTypeId]&#xA;&#x9;,[LoanTypeName]&#xA;&#x9;,[LoanNumber]&#xA;&#x9;,[VelLoanNum]&#xA;into #view_Details&#xA;from Velocify_Data.dbo.V_MarketingReport &#xA; WHERE Convert(Date,[LeadDt]) &gt;= Convert(Date, DateAdd(M,-36,GetDAte()))&#xA;---------------------------------------&#xA;---Fetch agent Details&#xA;---------------------------------------&#xA;if object_id('tempdb..#Agent_Details') is not null&#xA;drop table #Agent_Details;&#xA;&#xA;select * into #Agent_Details from (Select &#xA;&#x9; L.LeadID&#xA;&#x9;,L.AgentID&#xA;&#x9;,Agent = A.NameLast + ' ' + A.NameFirst&#xA;&#x9;,EmailID = substring(A.Email,0,charindex('@',A.Email))&#xA;&#x9;,groupName=case when LSL.groupName='' then NULL else LSL.groupName end&#xA;&#x9;,L.statusID&#xA;&#x9;,Status = LS.Title&#xA;&#x9;,StartDate = Cast(L.ModifyDate as Date)&#xA;&#x9;,endDate = lead(Cast(Substring(L.ModifyDate,0,24) as Date)) over (partition by L.LeadID order by Cast(Substring(L.ModifyDate,0,24) as datetime))&#xA;&#x9;,CreateDate = Cast(CreateDate as date)&#xA;&#x9;,ModifyDate = Cast(Substring(L.ModifyDate,0,24) as datetime)&#xA;&#x9;,[Lead Source] = C.Title&#xA;from [Velocify_Data].[dbo].[Lead]  L&#xA;Left Join [Velocify_Data].[dbo].Agent A on  A.AgentId = L.AgentId&#xA;Left Join (Select distinct StatusID,Title from [Velocify_Data].[dbo].LeadStatus) LS on LS.StatusId = L.StatusId&#xA;Left Join (Select distinct LeadID,StatusId,AgentId,GroupID,GroupName from [Velocify_Data].[dbo]._leadStatusLog) LSL on &#xA;LSL.StatusId = L.StatusId and &#xA;LSL.agentId=L.AgentId and LSL.LeadID=L.LeadId&#xA;Left Join [Velocify_Data].[dbo].[Campaign] C on C.CampaignId = L.CampaignId&#xA;where&#xA;isDate(Substring(L.ModifyDate,0,24) ) = 1&#xA; ) A where endDate  is  null &#xA;&#xA;&#xA;------------------------------------&#xA;--Load Marketing_Report_Dly&#xA;---------------------------------&#xA;&#xA;&#xA;INSERT INTO Velocify_Data.[dbo].[Marketing_Report_Dly]&#xA;&#x9;&#x9;&#x9;([AsOfDate]&#xA;           ,[leadId]&#xA;           ,[CurrentStatus]&#xA;           ,[zip]&#xA;           ,[state]&#xA;           ,[LoanType]&#xA;           ,[RefiPurpose]&#xA;           ,[PropertyType]&#xA;           ,[OccupancyType]&#xA;           ,[campaignId]&#xA;           ,[campaignGroup]&#xA;           ,[title]&#xA;           ,[QFID]&#xA;           ,[GCLID]&#xA;           ,[Contact]&#xA;           ,[InboundContact]&#xA;           ,[OutboundContact]&#xA;           ,[ContactAttempted]&#xA;           ,[App]&#xA;           ,[InProc]&#xA;           ,[Funded]&#xA;           ,[Locked]&#xA;           ,[LoanAmt]&#xA;           ,[LeadDt]&#xA;           ,[LeadMth]&#xA;           ,[LeadYr]&#xA;           ,[AppDt]&#xA;           ,[AppMth]&#xA;           ,[FundedDt]&#xA;           ,[FundedMth]&#xA;           ,[FundedLoanAmt]&#xA;           ,[Margin]&#xA;           ,[Fees]&#xA;           ,[Revenue]&#xA;           ,[LoanTypeId]&#xA;           ,[LoanTypeName]&#xA;           ,[LoanNumber]&#xA;           ,[VelLoanNum]&#xA;           ,[AgentId]&#xA;           ,[AgentName]&#xA;           ,[GroupName]&#xA;           ,[CampaignSource]&#xA;           ,[CampaignMedium]&#xA;&#x9;&#x9;   ,[CurrentRecord]&#xA;&#x9;&#x9;   ,[CreatedDate]&#xA;&#x9;&#x9;   ,[CreatedBy])&#xA;&#xA;Select distinct&#xA;&#x9; @Current_Date as As_Of_Date&#xA;&#x9;,VD.[leadId]&#xA;&#x9;,AD.Status as [Current Status]&#xA;&#x9;,[zip]&#xA;&#x9;,[state]&#xA;&#x9;,[LoanType]&#xA;&#x9;,[RefiPurpose]&#xA;&#x9;,[PropertyType]&#xA;&#x9;,[OccupancyType]&#xA;&#x9;,[campaignId]&#xA;&#x9;,[campaignGroup]&#xA;&#x9;,[title]&#xA;&#x9;,[QFID]&#xA;&#x9;,[GCLID]&#xA;&#x9;,[Contact]&#xA;&#x9;,[InboundContact]&#xA;&#x9;,[OutboundContact]&#xA;&#x9;,[ContactAttempted]&#xA;&#x9;,[App]&#xA;&#x9;,[InProc]&#xA;&#x9;,[Funded]&#xA;&#x9;,[Locked]&#xA;&#x9;,[LoanAmt] &#xA;&#x9;,[LeadDt]&#xA;&#x9;,[LeadMth]&#xA;&#x9;,[LeadYr]&#xA;&#x9;,[AppDt]&#xA;&#x9;,[AppMth]&#xA;&#x9;,[FundedDt]&#xA;&#x9;,[FundedMth]&#xA;&#x9;,[FundedLoanAmt]&#xA;&#x9;,[Margin]&#xA;&#x9;,[Fees]&#xA;&#x9;,[Revenue]&#xA;&#x9;,[LoanTypeId]&#xA;&#x9;,[LoanTypeName]&#xA;&#x9;,[LoanNumber]&#xA;&#x9;,[VelLoanNum]&#xA;&#x9;,AD.AgentId&#xA;&#x9;,ISNULL(AD.Agent,'Undefined' ) as AgentName&#xA;&#x9;,ISNULL(Case when ED.TEAM_NAME is NULL then AD.groupName else ED.TEAM_NAME end,'Undefined') as GroupName&#xA;&#x9;,ISNULL(CD.Source,'Undefined') as CampaignSource&#xA;&#x9;,ISNULL(CD.Medium,'Undefined') as CampaignMedium&#xA;&#x9;,1 as CurrentRecord&#xA;&#x9;,@Current_Date as currentDate&#xA;&#x9;,'Marketing_Report_Extract' as CreatedBy&#xA;from #view_Details VD&#xA;LEFT JOIN #Agent_Details AD on VD.leadId=AD.LeadId&#xA;LEFT JOIN Velocify_Data.dbo.Marketing_Campaign_Details CD on AD.[Lead Source]=CD.Campaign_Name&#xA;LEFT JOIN EmpowerTeams ED on replace(AD.EmailID,'.','')=replace(ED.USER_ID,'.','')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate EmpowerTeams"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{4cca1cbe-1812-413e-aac2-96646cd70239}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate EmpowerTeams"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{30F26C50-C7D7-4714-A1B4-67B6DD04C91C}"
+          SQLTask:SqlStatementSource="Truncate table [Velocify_Data].[dbo].[EmpowerTeams]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate Marketing_Campaign_Dashboard"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{21A23933-88BB-4A4C-BF7C-C55769B2E1C4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate Marketing_Campaign_Dashboard"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">@[$Project::Trunc_Marketing_Camp_Dashboard]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{30F26C50-C7D7-4714-A1B4-67B6DD04C91C}"
+          SQLTask:SqlStatementSource="TRUNCATE table Velocify_Data.[dbo].[Marketing_Campaign_Dashboard]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate Marketing_Report_Dly"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{8ACEEE32-5088-41C7-B4B7-22C29416B2A7}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate Marketing_Report_Dly"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">@[$Project::Trunc_Marketing_Report_dly]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{30F26C50-C7D7-4714-A1B4-67B6DD04C91C}"
+          SQLTask:SqlStatementSource="Truncate table Velocify_Data.[dbo].[Marketing_Report_Dly]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{B83ACBA4-A469-45D8-8B59-402993F71AD7}"
+      DTS:From="Package\Truncate Marketing_Report_Dly"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Marketing_Report_Dly_Extract" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{C4F7BF3A-DBF9-4AAB-85EA-C9E7BDD44DC0}"
+      DTS:From="Package\Marketing_Report_Dly_Extract"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Truncate Marketing_Campaign_Dashboard" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{428E93DD-216E-4884-9B22-2A50B94CE5B8}"
+      DTS:From="Package\Truncate Marketing_Campaign_Dashboard"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Marketing_Campaign_Dashboard_Extract" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{CDB881B8-A326-433B-AB37-D3E44CF23904}"
+      DTS:From="Package\Truncate EmpowerTeams"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Data Flow Task Get Empower Teams" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{0B8BB7B4-96F4-4EBF-AD45-43EF0AA77204}"
+      DTS:From="Package\Data Flow Task Get Empower Teams"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Truncate Marketing_Report_Dly" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="272.8,41.6"
+          Id="Package\Marketing_Campaign_Dashboard_Extract"
+          TopLeft="137.500001229346,347.133332887358" />
+        <NodeLayout
+          Size="222.4,41.6"
+          Id="Package\Marketing_Report_Dly_Extract"
+          TopLeft="161.333334790336,137.199999783039" />
+        <NodeLayout
+          Size="279.2,41.6"
+          Id="Package\Truncate Marketing_Campaign_Dashboard"
+          TopLeft="134.500000956158,233.266666407519" />
+        <NodeLayout
+          Size="228,41.6"
+          Id="Package\Truncate Marketing_Report_Dly"
+          TopLeft="190,16" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="269.933334061834,57.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,79.5999997830391"
+              Start="0,0"
+              End="0,72.0999997830391">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,72.0999997830391" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="273.316667873247,178.799999783039">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,54.4666666244799"
+              Start="0,0"
+              End="0,46.9666666244799">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,46.9666666244799" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="274.000001092752,274.866666407519">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,72.2666664798392"
+              Start="0,0"
+              End="0,64.7666664798392">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,64.7666664798392" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="251.2,41.6"
+          Id="Package\Data Flow Task Get Empower Teams"
+          TopLeft="483.333306925165,148.199998969436" />
+        <NodeLayout
+          Size="197.6,41.6"
+          Id="Package\Truncate EmpowerTeams"
+          TopLeft="495.833306242195,46.7333330139187" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="594.633306242195,88.3333330139187">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="54.8333340163033,59.8666659555171"
+              Start="0,0"
+              End="54.8333340163033,52.3666659555171">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.6926578038589" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31.6926578038589"
+                    Point2="0,35.6926578038589"
+                    Point3="4,35.6926578038589" />
+                  <mssgle:LineSegment
+                    End="50.8333340163033,35.6926578038589" />
+                  <mssgle:CubicBezierSegment
+                    Point1="50.8333340163033,35.6926578038589"
+                    Point2="54.8333340163033,35.6926578038589"
+                    Point3="54.8333340163033,39.6926578038589" />
+                  <mssgle:LineSegment
+                    End="54.8333340163033,52.3666659555171" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="568.399973591832,148.199998969436">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-227.733306925165,-90.5999989694358"
+              Start="0,0"
+              End="-227.733306925165,-83.0999989694358">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-41.2639038675986" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-41.2639038675986"
+                    Point2="0,-45.2639038675986"
+                    Point3="-4,-45.2639038675986" />
+                  <mssgle:LineSegment
+                    End="-223.733306925165,-45.2639038675986" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-223.733306925165,-45.2639038675986"
+                    Point2="-227.733306925165,-45.2639038675986"
+                    Point3="-227.733306925165,-49.2639038675986" />
+                  <mssgle:LineSegment
+                    End="-227.733306925165,-83.0999989694358" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Data Flow Task Get Empower Teams">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\Data Flow Task Get Empower Teams\OLE DB Source"
+          TopLeft="212.999996826053,76.9999988526106" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\Data Flow Task Get Empower Teams\OLE DB Destination"
+          TopLeft="246.999996319413,231.999996542931" />
+        <EdgeLayout
+          Id="Package\Data Flow Task Get Empower Teams.Paths[OLE DB Source Output]"
+          TopLeft="288.999996826053,118.599998852611">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="43.5999994933605,113.39999769032"
+              Start="0,0"
+              End="43.5999994933605,105.89999769032">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.69999884516" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,52.69999884516"
+                    Point2="0,56.69999884516"
+                    Point3="4,56.69999884516" />
+                  <mssgle:LineSegment
+                    End="39.5999994933605,56.69999884516" />
+                  <mssgle:CubicBezierSegment
+                    Point1="39.5999994933605,56.69999884516"
+                    Point2="43.5999994933605,56.69999884516"
+                    Point3="43.5999994933605,60.69999884516" />
+                  <mssgle:LineSegment
+                    End="43.5999994933605,105.89999769032" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Data Flow Task Get Empower Teams\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Data Flow Task Get Empower Teams\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

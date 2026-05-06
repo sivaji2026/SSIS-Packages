@@ -1,0 +1,187 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="3/22/2021 4:23:20 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="INFOSYS-ED02"
+  DTS:CreatorName="IMPACCOMPANIES\Harshitha.mahadev"
+  DTS:DTSID="{4B93A33E-307F-4BF5-9B30-58707332E569}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.170"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="1"
+  DTS:VersionBuild="9"
+  DTS:VersionGUID="{A5EDF563-1F64-412D-879B-03AFAF883000}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[agsql01\devinst01.IMPACDW_USER_TRADE]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{F2A57110-0299-4C2D-8B9A-FD15F095EB87}"
+      DTS:ObjectName="agsql01\devinst01.IMPACDW_USER_TRADE">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::Server_Name]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=STGDW\STGDWINST01;Initial Catalog=IMPACDW_USER_TRADE;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\delete Resolved records"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:Disabled="True"
+      DTS:DTSID="{DD7D2D2B-0C7E-47EE-8129-9DE384E295F9}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="delete Resolved records"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Handle Invalid loan Error Log"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{2b9c6602-f247-4ecf-96d5-0b2dcd0f8b0b}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Handle Invalid loan Error Log"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F2A57110-0299-4C2D-8B9A-FD15F095EB87}"
+          SQLTask:SqlStatementSource="update e&#xA;set e.resolved_status='Yes'&#xA;from Tbl_Detail_InvestorLockConfirm_Error e&#xA;inner join Tbl_Detail_InvestorLockConfirm_staging st on &#xA;&#x9;&#x9;  ISNULL(e.[ID_Master]                  ,'')  =  ISNULL(st.[ID_Master]                  ,'')&#xA;      AND ISNULL(e.[LN_Investor]&#x9;&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[LN_Investor]&#x9;&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Name_Borrower]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Name_Borrower]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Name_CoBorrower]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Name_CoBorrower]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Property_Address]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Property_Address]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Property_City]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Property_City]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Property_State]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Property_State]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Property_ZipCode]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Property_ZipCode]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Property_Type]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Property_Type]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Property_NumOfUnits]&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Property_NumOfUnits]&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Loan_Occupancy]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Loan_Occupancy]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Name_Investor]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Name_Investor]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Loan_Product]&#x9;&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Loan_Product]&#x9;&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Loan_InterestRate]&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Loan_InterestRate]&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Loan_BaseLoanAmt]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Loan_BaseLoanAmt]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Loan_UpfrontMI]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Loan_UpfrontMI]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Loan_LoanAmt]&#x9;&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Loan_LoanAmt]&#x9;&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Loan_SubordinateAmount]&#x9;  ,'')&#x9;=  ISNULL(st.[Loan_SubordinateAmount]&#x9;  ,'')&#xA;      AND ISNULL(e.[Property_SalesPrice]&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Property_SalesPrice]&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Property_Appraisal]&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Property_Appraisal]&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Loan_LoanType]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Loan_LoanType]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Loan_AmortType]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Loan_AmortType]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Loan_Term]&#x9;&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Loan_Term]&#x9;&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Loan_LienType]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Loan_LienType]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Borrower_DocType]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Borrower_DocType]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Loan_Purpose_Desc]&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Loan_Purpose_Desc]&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Property_LTVOrig]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Property_LTVOrig]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Property_CLTVOrig]&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Property_CLTVOrig]&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Loan_CreditScore]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Loan_CreditScore]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Loan_IncomeRatio]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Loan_IncomeRatio]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Loan_DebtRatio]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Loan_DebtRatio]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Loan_Escrow]&#x9;&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Loan_Escrow]&#x9;&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[ID_Ratesheet_Investor]&#x9;  ,'')&#x9;=  ISNULL(st.[ID_Ratesheet_Investor]&#x9;  ,'')&#xA;      AND ISNULL(e.[Investor_LockConfirmDt]&#x9;  ,'')&#x9;=  ISNULL(st.[Investor_LockConfirmDt]&#x9;  ,'')&#xA;      AND ISNULL(e.[Investor_LockReqDt]&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Investor_LockReqDt]&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Investor_LockEffDt]&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Investor_LockEffDt]&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Investor_LockDt]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Investor_LockDt]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[Investor_LockExpDt_Orig]&#x9;  ,'')&#x9;=  ISNULL(st.[Investor_LockExpDt_Orig]&#x9;  ,'')&#xA;      AND ISNULL(e.[Investor_LockExpDt_Curr]&#x9;  ,'')&#x9;=  ISNULL(st.[Investor_LockExpDt_Curr]&#x9;  ,'')&#xA;      AND ISNULL(e.[Investor_LockPeriod]&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Investor_LockPeriod]&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[SellPrice_BasePrice]&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[SellPrice_BasePrice]&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[SellPrice_LLPA_Gross]&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[SellPrice_LLPA_Gross]&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[SellPrice_MSR]&#x9;&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[SellPrice_MSR]&#x9;&#x9;&#x9;  ,'')&#xA;      AND ISNULL(e.[SellPrice_NetPrice_Orig]&#x9;  ,'')&#x9;=  ISNULL(st.[SellPrice_NetPrice_Orig]&#x9;  ,'')&#xA;      AND ISNULL(e.[SellPrice_NetPrice_Final]&#x9;  ,'')&#x9;=  ISNULL(st.[SellPrice_NetPrice_Final]&#x9;  ,'')&#xA;      AND ISNULL(e.[Investor_LockCancelDt]&#x9;  ,'')&#x9;=  ISNULL(st.[Investor_LockCancelDt]&#x9;  ,'')&#xA;      AND ISNULL(e.[Expiration_Status]&#x9;&#x9;  ,'')&#x9;=  ISNULL(st.[Expiration_Status]&#x9;&#x9;  ,'')&#xA;  " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Handle Mandatory Null Error Log"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{45f0d029-28d0-4580-9315-529d7a6f06fd}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Handle Mandatory Null Error Log"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F2A57110-0299-4C2D-8B9A-FD15F095EB87}"
+          SQLTask:SqlStatementSource="update  e&#xA;set e.resolved_status='Yes'&#xA;from Tbl_Detail_InvestorLockConfirm_Error e&#xA;inner join Tbl_Detail_InvestorLockConfirm_staging st on e.ln_primary=st.ln_primary" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{A826D1CE-666D-4643-ABB2-6B22BA9C18A0}"
+      DTS:From="Package\Handle Mandatory Null Error Log"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Handle Invalid loan Error Log" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{B1107807-5997-4EAB-BB10-29EF8ECB70EC}"
+      DTS:From="Package\Handle Invalid loan Error Log"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\delete Resolved records" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="sql12">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="191,42"
+          Id="Package\delete Resolved records"
+          TopLeft="420,291" />
+        <NodeLayout
+          Size="217,42"
+          Id="Package\Handle Invalid loan Error Log"
+          TopLeft="417,179" />
+        <NodeLayout
+          Size="215,42"
+          Id="Package\Handle Mandatory Null Error Log"
+          TopLeft="420,56" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="526.5,98">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,81"
+              Start="0,0"
+              End="0,73.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,73.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="525.5,221">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-10,70"
+              Start="0,0"
+              End="-10,62.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31"
+                    Point2="0,35"
+                    Point3="-4,35" />
+                  <mssgle:LineSegment
+                    End="-6,35" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-6,35"
+                    Point2="-10,35"
+                    Point3="-10,39" />
+                  <mssgle:LineSegment
+                    End="-10,62.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

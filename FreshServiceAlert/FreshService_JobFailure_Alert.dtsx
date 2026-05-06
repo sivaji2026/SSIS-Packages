@@ -1,0 +1,1506 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="7/28/2022 10:53:43 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DATAPLAT-ED06"
+  DTS:CreatorName="IMPACCOMPANIES\satish.kiran"
+  DTS:DTSID="{BD085694-2B41-4F8A-9F6C-7112F1914A70}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.170"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="FreshService_JobFailure_Alert"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="1"
+  DTS:VersionBuild="48"
+  DTS:VersionGUID="{42E544DC-6AA2-42B2-BFDD-4011FF9C4FC9}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ListofServers]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{D6BE10A8-3A6D-483F-8E1A-9F3C5D4E1EF5}"
+      DTS:ObjectName="ListofServers">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Package::ListofServers_ConnectionString]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=IMH-HQ-SSIS01;Initial Catalog=DBAudit;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SMTP]"
+      DTS:CreationName="SMTP"
+      DTS:DTSID="{835DDDA4-5CF0-48D4-B88E-60D3E2A740E4}"
+      DTS:ObjectName="SMTP">
+      <DTS:ObjectData>
+        <SmtpConnectionManager
+          ConnectionString="SmtpServer=openrelay.impaccompanies.com;UseWindowsAuthentication=False;EnableSsl=False;"
+          ConnectByProxy="False" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Source]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{4C81BD23-AFC8-4009-8E0F-B00687508006}"
+      DTS:ObjectName="Source">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Package::Source_ConnectionString]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=IMH-HQ-SSIS01;Initial Catalog=msdb;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{A2E00519-B774-49DC-A19F-33DC75E76B5B}"
+      DTS:ObjectName="ListofServers_ConnectionString"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">Data Source=IMH-HQ-SSIS01;Initial Catalog=DBAudit;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{02B700D1-7027-4259-ACEE-A862F5E34652}"
+      DTS:ObjectName="Source_ConnectionString"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">Data Source=IMH-HQ-SSIS01;Initial Catalog=msdb;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9B6D19D0-C66E-4C1B-A72E-0E42F2196123}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ConnectionVariable">
+      <DTS:VariableValue
+        DTS:DataSubType="ManagedSerializable"
+        DTS:DataType="13">
+        <SOAP-ENV:Envelope xmlns:clr="http://schemas.microsoft.com/soap/encoding/clr/1.0" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+          <SOAP-ENV:Body>
+            <xsd:anyType
+              id="ref-1"></xsd:anyType>
+          </SOAP-ENV:Body>
+        </SOAP-ENV:Envelope>
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B6C14F50-32B0-44AD-ADC6-62D2791E11DA}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ServerName">
+      <DTS:VariableValue
+        DTS:DataType="8">INTSVC10B\INST01</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:LoggingOptions
+    DTS:FilterKind="0"
+    DTS:LoggingMode="2">
+    <DTS:Property
+      DTS:EventName="OnError"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+  </DTS:LoggingOptions>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Foreach Loop Container"
+      DTS:CreationName="STOCK:FOREACHLOOP"
+      DTS:Description="Foreach Loop Container"
+      DTS:DTSID="{9A8DA208-B344-41CD-A352-348D99F0513D}"
+      DTS:ExecutableType="STOCK:FOREACHLOOP"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Foreach Loop Container">
+      <DTS:ForEachEnumerator
+        DTS:CreationName="Microsoft.ForEachADOEnumerator"
+        DTS:DTSID="{31C6F91A-24CC-4CAF-A83F-D5BEA01FFD8C}"
+        DTS:ObjectName="{31C6F91A-24CC-4CAF-A83F-D5BEA01FFD8C}">
+        <DTS:ObjectData>
+          <FEEADO
+            EnumType="EnumerateRowsInFirstTable"
+            VarName="User::ConnectionVariable" />
+        </DTS:ObjectData>
+      </DTS:ForEachEnumerator>
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Foreach Loop Container\Insert Data Into STG"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{3CC232BD-9440-46F7-B8C2-F8256BBBCDEC}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Insert Data Into STG"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE DB Destination"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[tbl_FailedJobDetail_STG]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[ListofServers]"
+                      connectionManagerRefId="Package.ConnectionManagers[ListofServers]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ServerName]"
+                          cachedDataType="wstr"
+                          cachedLength="128"
+                          cachedName="ServerName"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ServerName]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[ServerName]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[sql_server_agent_job_id_guid]"
+                          cachedDataType="guid"
+                          cachedName="sql_server_agent_job_id_guid"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[sql_server_agent_job_id_guid]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[sql_server_agent_job_id_guid]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[sql_server_agent_job_name]"
+                          cachedDataType="wstr"
+                          cachedLength="128"
+                          cachedName="sql_server_agent_job_name"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[sql_server_agent_job_name]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[sql_server_agent_job_name]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[job_start_time_utc]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="job_start_time_utc"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_start_time_utc]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_start_time_utc]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[job_failure_time_utc]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="job_failure_time_utc"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_failure_time_utc]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_failure_time_utc]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[job_failure_step_number]"
+                          cachedDataType="i4"
+                          cachedName="job_failure_step_number"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_failure_step_number]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_failure_step_number]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[job_failure_step_name]"
+                          cachedDataType="wstr"
+                          cachedLength="128"
+                          cachedName="job_failure_step_name"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_failure_step_name]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_failure_step_name]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[job_failure_message]"
+                          cachedDataType="nText"
+                          cachedName="job_failure_message"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_failure_message]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_failure_message]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[job_step_failure_message]"
+                          cachedDataType="nText"
+                          cachedName="job_step_failure_message"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_step_failure_message]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_step_failure_message]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[job_step_severity]"
+                          cachedDataType="i4"
+                          cachedName="job_step_severity"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_step_severity]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_step_severity]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[job_create_datetime_utc]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="job_create_datetime_utc"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_create_datetime_utc]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_create_datetime_utc]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[job_last_modified_datetime_utc]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="job_last_modified_datetime_utc"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_last_modified_datetime_utc]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_last_modified_datetime_utc]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[is_enabled]"
+                          cachedDataType="ui1"
+                          cachedName="is_enabled"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[is_enabled]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[is_enabled]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[job_category_name]"
+                          cachedDataType="wstr"
+                          cachedLength="128"
+                          cachedName="job_category_name"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_category_name]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_category_name]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Frequency]"
+                          cachedDataType="wstr"
+                          cachedLength="2000"
+                          cachedName="Frequency"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Frequency]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[Frequency]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ServerName]"
+                          dataType="wstr"
+                          length="128"
+                          name="ServerName" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[sql_server_agent_job_id_guid]"
+                          dataType="wstr"
+                          length="128"
+                          name="sql_server_agent_job_id_guid" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[sql_server_agent_job_name]"
+                          dataType="wstr"
+                          length="128"
+                          name="sql_server_agent_job_name" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_start_time_utc]"
+                          dataType="dbTimeStamp"
+                          name="job_start_time_utc" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_failure_time_utc]"
+                          dataType="dbTimeStamp"
+                          name="job_failure_time_utc" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_failure_step_number]"
+                          dataType="i4"
+                          name="job_failure_step_number" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_failure_step_name]"
+                          dataType="wstr"
+                          length="128"
+                          name="job_failure_step_name" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_failure_message]"
+                          dataType="nText"
+                          name="job_failure_message" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_step_failure_message]"
+                          dataType="nText"
+                          name="job_step_failure_message" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_step_severity]"
+                          dataType="i4"
+                          name="job_step_severity" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_create_datetime_utc]"
+                          dataType="dbTimeStamp"
+                          name="job_create_datetime_utc" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_last_modified_datetime_utc]"
+                          dataType="dbTimeStamp"
+                          name="job_last_modified_datetime_utc" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[is_enabled]"
+                          dataType="i4"
+                          name="is_enabled" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job_category_name]"
+                          dataType="wstr"
+                          length="128"
+                          name="job_category_name" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Frequency]"
+                          dataType="nText"
+                          name="Frequency" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE DB Source"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">DECLARE @Result TABLE (
+[job_id] NVARCHAR(MAX) NULL,
+[job_start_time_utc] [DATETIME] NULL,
+[job_failure_time_utc] [DATETIME] NULL,
+[job_failure_step_number] [INT] NOT NULL,
+[job_failure_step_name] [sysname] NOT NULL,
+[job_failure_message] [NVARCHAR](Max) NULL,
+[job_step_failure_message] [NVARCHAR](MAX) NOT NULL,
+[job_step_severity] [INT] NOT NULL
+)
+
+DECLARE @job_step_failure TABLE (
+[sql_server_agent_job_id_guid] NVarchar(256) NULL,
+[job_start_time_utc] [DATETIME] NULL,
+[job_failure_time_utc] [DATETIME] NULL,
+[job_failure_step_number] [INT] NOT NULL,
+[job_step_failure_message] [NVARCHAR](Max) NOT NULL,
+[job_step_severity] [INT] NOT NULL,
+[retries_attempted] [INT] NOT NULL,
+[step_name] [sysname] NOT NULL,
+[sql_message_id] [INT] NOT NULL
+)
+
+DECLARE @job_failure TABLE (
+[sql_server_agent_job_id_guid] NVARCHAR(256) NULL,
+[job_start_time_utc] [DATETIME] NULL,
+[job_failure_time_utc] [DATETIME] NULL,
+[job_failure_message] [NVARCHAR](4000) NULL)
+
+DECLARE @minutes_to_monitor SMALLINT = 1440
+DECLARE @utc_offset INT;
+SELECT @utc_offset = -1 * DATEDIFF(HOUR, GETUTCDATE(), GETDATE())
+Declare @Today Date = Cast(Getdate()-1 as Date)
+
+;WITH CTE_NORMALIZE_DATETIME_DATA AS (
+SELECT
+			sysjobhistory.job_id AS sql_server_agent_job_id_guid,
+			CAST(sysjobhistory.run_date AS VARCHAR(MAX)) AS run_date_string, 
+			REPLICATE('0', 6 - LEN(CAST(sysjobhistory.run_time AS VARCHAR(MAX)))) + CAST(sysjobhistory.run_time AS VARCHAR(MAX)) AS run_time_string,
+			REPLICATE('0', 6 - LEN(CAST(sysjobhistory.run_duration AS VARCHAR(MAX)))) + CAST(sysjobhistory.run_duration AS VARCHAR(MAX)) AS run_duration_string,
+			sysjobhistory.run_status,
+			sysjobhistory.message,
+			sysjobhistory.instance_id
+		FROM msdb.dbo.sysjobhistory WITH (NOLOCK)
+		WHERE sysjobhistory.run_status = 0
+		AND sysjobhistory.step_id = 0),
+	CTE_GENERATE_DATETIME_DATA AS (
+		SELECT
+			CTE_NORMALIZE_DATETIME_DATA.sql_server_agent_job_id_guid,
+			CAST(SUBSTRING(CTE_NORMALIZE_DATETIME_DATA.run_date_string, 5, 2) + '/' + SUBSTRING(CTE_NORMALIZE_DATETIME_DATA.run_date_string, 7, 2) + '/' + SUBSTRING(CTE_NORMALIZE_DATETIME_DATA.run_date_string, 1, 4) AS DATETIME) +
+			CAST(STUFF(STUFF(CTE_NORMALIZE_DATETIME_DATA.run_time_string, 5, 0, ':'), 3, 0, ':') AS DATETIME) AS job_start_datetime,
+			CAST(SUBSTRING(CTE_NORMALIZE_DATETIME_DATA.run_duration_string, 1, 2) AS INT) * 3600 +
+				CAST(SUBSTRING(CTE_NORMALIZE_DATETIME_DATA.run_duration_string, 3, 2) AS INT) * 60 + 
+				CAST(SUBSTRING(CTE_NORMALIZE_DATETIME_DATA.run_duration_string, 5, 2) AS INT) AS job_duration_seconds,
+			CASE CTE_NORMALIZE_DATETIME_DATA.run_status
+				WHEN 0 THEN 'Failure'
+				WHEN 1 THEN 'Success'
+				WHEN 2 THEN 'Retry'
+				WHEN 3 THEN 'Canceled'
+				ELSE 'Unknown'
+			END AS job_status,
+			CTE_NORMALIZE_DATETIME_DATA.message,
+			CTE_NORMALIZE_DATETIME_DATA.instance_id
+		FROM CTE_NORMALIZE_DATETIME_DATA)
+		INSERT INTO @job_failure
+	SELECT
+		CTE_GENERATE_DATETIME_DATA.sql_server_agent_job_id_guid,
+		DATEADD(HOUR, @utc_offset, CTE_GENERATE_DATETIME_DATA.job_start_datetime) AS job_start_time_utc,
+		DATEADD(HOUR, @utc_offset, DATEADD(SECOND, ISNULL(CTE_GENERATE_DATETIME_DATA.job_duration_seconds, 0), CTE_GENERATE_DATETIME_DATA.job_start_datetime)) AS job_failure_time_utc,
+		ISNULL(CTE_GENERATE_DATETIME_DATA.message, '') AS job_failure_message
+	
+	FROM CTE_GENERATE_DATETIME_DATA;
+	--WHERE DATEADD(HOUR, @utc_offset, CTE_GENERATE_DATETIME_DATA.job_start_datetime) &gt; DATEADD(MINUTE, -1 * @minutes_to_monitor, GETUTCDATE()	);
+
+	WITH CTE_NORMALIZE_DATETIME_DATA AS (
+		SELECT
+			sysjobhistory.job_id AS sql_server_agent_job_id_guid,
+			CAST(sysjobhistory.run_date AS VARCHAR(MAX)) AS run_date_string, 
+			REPLICATE('0', 6 - LEN(CAST(sysjobhistory.run_time AS VARCHAR(MAX)))) + CAST(sysjobhistory.run_time AS VARCHAR(MAX)) AS run_time_string,
+			REPLICATE('0', 6 - LEN(CAST(sysjobhistory.run_duration AS VARCHAR(MAX)))) + CAST(sysjobhistory.run_duration AS VARCHAR(MAX)) AS run_duration_string,
+			sysjobhistory.run_status,
+			sysjobhistory.step_id,
+			sysjobhistory.step_name,
+			sysjobhistory.message,
+			sysjobhistory.retries_attempted,
+			sysjobhistory.sql_severity,
+			sysjobhistory.sql_message_id,
+			sysjobhistory.instance_id
+		FROM msdb.dbo.sysjobhistory WITH (NOLOCK)
+		WHERE sysjobhistory.run_status = 0
+		AND sysjobhistory.step_id &gt; 0),
+	CTE_GENERATE_DATETIME_DATA AS (
+		SELECT
+			CTE_NORMALIZE_DATETIME_DATA.sql_server_agent_job_id_guid,
+			CAST(SUBSTRING(CTE_NORMALIZE_DATETIME_DATA.run_date_string, 5, 2) + '/' + SUBSTRING(CTE_NORMALIZE_DATETIME_DATA.run_date_string, 7, 2) + '/' + SUBSTRING(CTE_NORMALIZE_DATETIME_DATA.run_date_string, 1, 4) AS DATETIME) +
+			CAST(STUFF(STUFF(CTE_NORMALIZE_DATETIME_DATA.run_time_string, 5, 0, ':'), 3, 0, ':') AS DATETIME) AS job_start_datetime,
+			CAST(SUBSTRING(CTE_NORMALIZE_DATETIME_DATA.run_duration_string, 1, 2) AS INT) * 3600 +
+				CAST(SUBSTRING(CTE_NORMALIZE_DATETIME_DATA.run_duration_string, 3, 2) AS INT) * 60 + 
+				CAST(SUBSTRING(CTE_NORMALIZE_DATETIME_DATA.run_duration_string, 5, 2) AS INT) AS job_duration_seconds,
+			CASE CTE_NORMALIZE_DATETIME_DATA.run_status
+				WHEN 0 THEN 'Failure'
+				WHEN 1 THEN 'Success'
+				WHEN 2 THEN 'Retry'
+				WHEN 3 THEN 'Canceled'
+				ELSE 'Unknown'
+			END AS job_status,
+			CTE_NORMALIZE_DATETIME_DATA.step_id,
+			CTE_NORMALIZE_DATETIME_DATA.step_name,
+			CTE_NORMALIZE_DATETIME_DATA.message,
+			CTE_NORMALIZE_DATETIME_DATA.retries_attempted,
+			CTE_NORMALIZE_DATETIME_DATA.sql_severity,
+			CTE_NORMALIZE_DATETIME_DATA.sql_message_id,
+			CTE_NORMALIZE_DATETIME_DATA.instance_id
+		FROM CTE_NORMALIZE_DATETIME_DATA)
+
+		INSERT INTO @job_step_failure
+	SELECT
+		CTE_GENERATE_DATETIME_DATA.sql_server_agent_job_id_guid,
+		DATEADD(HOUR, @utc_offset, CTE_GENERATE_DATETIME_DATA.job_start_datetime) AS job_start_time_utc,
+		DATEADD(HOUR, @utc_offset, DATEADD(SECOND, ISNULL(CTE_GENERATE_DATETIME_DATA.job_duration_seconds, 0), CTE_GENERATE_DATETIME_DATA.job_start_datetime)) AS job_failure_time_utc,
+		CTE_GENERATE_DATETIME_DATA.step_id AS job_failure_step_number,
+		ISNULL(CTE_GENERATE_DATETIME_DATA.message, '') AS job_step_failure_message,
+		CTE_GENERATE_DATETIME_DATA.sql_severity AS job_step_severity,
+		CTE_GENERATE_DATETIME_DATA.retries_attempted,
+		CTE_GENERATE_DATETIME_DATA.step_name,
+		CTE_GENERATE_DATETIME_DATA.sql_message_id
+	--INTO @job_step_failure
+	FROM CTE_GENERATE_DATETIME_DATA;
+	--WHERE DATEADD(HOUR, @utc_offset, CTE_GENERATE_DATETIME_DATA.job_start_datetime) &gt; DATEADD(MINUTE, -1 * @minutes_to_monitor, GETUTCDATE());
+
+	-- Get jobs that failed due to failed steps.
+	WITH CTE_FAILURE_STEP AS (
+		SELECT
+			*,
+			ROW_NUMBER() OVER (PARTITION BY job_step_failure.sql_server_agent_job_id_guid, job_step_failure.job_failure_time_utc ORDER BY job_step_failure.job_failure_step_number DESC) AS recent_step_rank
+		FROM @job_step_failure job_step_failure)
+	
+	INSERT INTO @Result
+	SELECT
+		sql_server_agent_job.job_id,
+		job_failure.job_start_time_utc,
+		CTE_FAILURE_STEP.job_failure_time_utc,
+		CTE_FAILURE_STEP.job_failure_step_number,
+		CTE_FAILURE_STEP.step_name AS job_failure_step_name,
+		job_failure.job_failure_message,
+		CTE_FAILURE_STEP.job_step_failure_message,
+		CTE_FAILURE_STEP.job_step_severity
+	FROM @job_failure job_failure
+	INNER JOIN msdb.dbo.sysjobs sql_server_agent_job
+	ON job_failure.sql_server_agent_job_id_guid = sql_server_agent_job.job_id
+	INNER JOIN CTE_FAILURE_STEP
+	ON job_failure.sql_server_agent_job_id_guid = CTE_FAILURE_STEP.sql_server_agent_job_id_guid
+	AND job_failure.job_failure_time_utc = CTE_FAILURE_STEP.job_failure_time_utc
+	WHERE CTE_FAILURE_STEP.recent_step_rank = 1
+	--AND CTE_FAILURE_STEP.instance_id NOT IN (SELECT sql_server_agent_job_failure.sql_server_agent_instance_id FROM dbo.sql_server_agent_job_failure);
+	-- Get jobs that failed without any failed steps.
+	
+	INSERT INTO @Result
+	SELECT
+		sql_server_agent_job.job_id,
+		job_failure.job_start_time_utc,
+		job_failure.job_failure_time_utc,
+		0 AS job_failure_step_number,
+		'' AS job_failure_step_name,
+		job_failure.job_failure_message,
+		'' AS job_step_failure_message,
+		-1 AS job_step_severity
+	FROM @job_failure job_failure
+	INNER JOIN msdb.dbo.sysjobs sql_server_agent_job
+	ON job_failure.sql_server_agent_job_id_guid = sql_server_agent_job.job_id
+	--WHERE job_failure.instance_id NOT IN (SELECT sql_server_agent_job_failure.sql_server_agent_instance_id FROM dbo.sql_server_agent_job_failure)
+	AND NOT EXISTS (SELECT * FROM @job_step_failure job_step_failure WHERE job_failure.sql_server_agent_job_id_guid = job_step_failure.sql_server_agent_job_id_guid	AND job_failure.job_failure_time_utc = job_step_failure.job_failure_time_utc);
+	
+	-- Get job steps that failed, but for jobs that succeeded.
+	WITH CTE_FAILURE_STEP AS (
+		SELECT
+			*,
+			ROW_NUMBER() OVER (PARTITION BY job_step_failure.sql_server_agent_job_id_guid, job_step_failure.job_failure_time_utc ORDER BY job_step_failure.job_failure_step_number DESC) AS recent_step_rank
+		FROM @job_step_failure job_step_failure)
+
+		INSERT INTO @Result
+	SELECT
+		sql_server_agent_job.job_id,
+		CTE_FAILURE_STEP.job_start_time_utc,
+		CTE_FAILURE_STEP.job_failure_time_utc,
+		CTE_FAILURE_STEP.job_failure_step_number,
+		CTE_FAILURE_STEP.step_name AS job_failure_step_name,
+		'' AS job_failure_message,
+		CTE_FAILURE_STEP.job_step_failure_message,
+		CTE_FAILURE_STEP.job_step_severity
+	FROM CTE_FAILURE_STEP
+	INNER JOIN msdb.dbo.sysjobs sql_server_agent_job
+	ON CTE_FAILURE_STEP.sql_server_agent_job_id_guid = sql_server_agent_job.job_id
+	LEFT JOIN @job_failure job_failure
+	ON job_failure.sql_server_agent_job_id_guid = CTE_FAILURE_STEP.sql_server_agent_job_id_guid
+	AND job_failure.job_failure_time_utc = CTE_FAILURE_STEP.job_failure_time_utc
+	WHERE CTE_FAILURE_STEP.recent_step_rank = 1
+	AND job_failure.sql_server_agent_job_id_guid IS NULL
+	--AND CTE_FAILURE_STEP.instance_id NOT IN (SELECT sql_server_agent_job_failure.sql_server_agent_instance_id FROM dbo.sql_server_agent_job_failure);
+
+
+	--SELECT * FROM @Result R
+
+	;WITH CTE
+as (
+SELECT @@serverName as ServerName,
+					sysjobs.job_id AS sql_server_agent_job_id_guid,
+					sysjobs.name AS sql_server_agent_job_name,
+					sysjobs.date_created AS job_create_datetime_utc,
+					sysjobs.date_modified AS job_last_modified_datetime_utc,
+					sysjobs.enabled AS is_enabled,
+					ISNULL(syscategories.name, '') AS job_category_name,
+					Case When freq_type = 4 then  'Daily '+
+case 
+when freq_subday_type = 2 then ' Every ' + cast(freq_subday_interval as varchar(7)) 
++ ' seconds' + ' starting at ' 
++ stuff(stuff(RIGHT(replicate('0', 6) + cast(active_start_time as varchar(6)), 6), 3, 0, ':'), 6, 0, ':') 
+when freq_subday_type = 4 then 'Every ' + cast(freq_subday_interval as varchar(7)) 
++ ' minutes' + ' starting at ' 
++ stuff(stuff(RIGHT(replicate('0', 6) + cast(active_start_time as varchar(6)), 6), 3, 0, ':'), 6, 0, ':') 
+when freq_subday_type = 8 then 'Every ' + cast(freq_subday_interval as varchar(7)) 
++ ' hours' + ' starting at ' 
++ stuff(stuff(RIGHT(replicate('0', 6) + cast(active_start_time as varchar(6)), 6), 3, 0, ':'), 6, 0, ':') 
+else ' starting at ' 
++stuff(stuff(RIGHT(replicate('0', 6) + cast(active_start_time as varchar(6)), 6), 3, 0, ':'), 6, 0, ':') 
+end 
+					When freq_type = 8 then 
+					Case when freq_interval&amp;1 = 1 Then 'Sunday, ' Else '' END
+					+Case when freq_interval&amp;2 = 2 Then 'Monday, ' Else '' END
+					+Case when freq_interval&amp;4 = 4 Then 'Tuesday, ' Else '' END
+					+Case when freq_interval&amp;8 = 8 Then 'Wednesday, ' Else '' END
+					+Case when freq_interval&amp;16 = 16 Then 'Thursday, ' Else '' END
+					+Case when freq_interval&amp;32 = 32 Then 'Friday, ' Else '' END
+					+Case when freq_interval&amp;64 = 64 Then 'Saturday, ' Else '' END +
+
+					case 
+when freq_subday_type = 2 then ' every ' + cast(freq_subday_interval as varchar(7)) 
++ ' seconds' + ' starting at ' 
++ stuff(stuff(RIGHT(replicate('0', 6) + cast(active_start_time as varchar(6)), 6), 3, 0, ':'), 6, 0, ':') 
+when freq_subday_type = 4 then ' every ' + cast(freq_subday_interval as varchar(7)) 
++ ' minutes' + ' starting at ' 
++ stuff(stuff(RIGHT(replicate('0', 6) + cast(active_start_time as varchar(6)), 6), 3, 0, ':'), 6, 0, ':') 
+when freq_subday_type = 8 then ' every ' + cast(freq_subday_interval as varchar(7)) 
++ ' hours' + ' starting at ' 
++ stuff(stuff(RIGHT(replicate('0', 6) + cast(active_start_time as varchar(6)), 6), 3, 0, ':'), 6, 0, ':') 
+else ' starting at ' 
++ stuff(stuff(RIGHT(replicate('0', 6) + cast(active_start_time as varchar(6)), 6), 3, 0, ':'), 6, 0, ':') 
+end
+
+When freq_type = 16 then 'Monthly On '+ Convert(Varchar,freq_interval)+ 'th Day'+
+					case 
+when freq_subday_type = 2 then ' every ' + cast(freq_subday_interval as varchar(7)) 
++ ' seconds' + ' starting at ' 
++ stuff(stuff(RIGHT(replicate('0', 6) + cast(active_start_time as varchar(6)), 6), 3, 0, ':'), 6, 0, ':') 
+when freq_subday_type = 4 then ' every ' + cast(freq_subday_interval as varchar(7)) 
++ ' minutes' + ' starting at ' 
++ stuff(stuff(RIGHT(replicate('0', 6) + cast(active_start_time as varchar(6)), 6), 3, 0, ':'), 6, 0, ':') 
+when freq_subday_type = 8 then ' every ' + cast(freq_subday_interval as varchar(7)) 
++ ' hours' + ' starting at ' 
++ stuff(stuff(RIGHT(replicate('0', 6) + cast(active_start_time as varchar(6)), 6), 3, 0, ':'), 6, 0, ':') 
+else ' starting at ' 
++ stuff(stuff(RIGHT(replicate('0', 6) + cast(active_start_time as varchar(6)), 6), 3, 0, ':'), 6, 0, ':') 
+end
+When ISNULL(syscategories.name, '') Like '%REPL%' And  ISNULL(freq_type,0)= 64
+then 'Replication Contineous'
+Else 'No Schedule'
+					--,', ','') 
+					END
+					as Frequency
+					-- Select * 
+			   FROM msdb.dbo.sysjobs
+			   LEFT JOIN msdb.dbo.syscategories
+			   ON syscategories.category_id = sysjobs.category_id
+			   Left Join msdb.dbo.sysjobschedules ss On ss.job_id = sysjobs.job_id
+			   Left Join msdb.dbo.sysschedules SC on sc.schedule_id = ss.schedule_id 
+			   WHERE sysjobs.enabled = 1 
+			   ),
+			   
+			   Detail  as (
+			   Select distinct ServerName,
+					sql_server_agent_job_id_guid,
+					sql_server_agent_job_name,
+					job_create_datetime_utc,
+					job_last_modified_datetime_utc,
+					is_enabled,
+					job_category_name,
+					Frequency.Frequency
+					FRom CTE a
+					OUTER Apply (
+					Select ISNULL(STUFF((
+					select Distinct Frequency From CTE f
+					Where a.sql_server_agent_job_id_guid = f.sql_server_agent_job_id_guid
+					FOR XML PATH('') ,TYPE).value('.[1]', 'NVARCHAR(MAX)'), 1, 0, ''), '') AS Frequency
+					) as Frequency
+
+					)
+--select * FRom Detail
+
+SELECT   DISTINCT r.job_id,
+		d.ServerName,
+       d.sql_server_agent_job_id_guid,
+       d.sql_server_agent_job_name,
+       r.job_start_time_utc,
+       r.job_failure_time_utc,
+       r.job_failure_step_number,
+       r.job_failure_step_name,
+       r.job_failure_message,
+       r.job_step_failure_message,
+       r.job_step_severity,
+       d.job_create_datetime_utc,
+       d.job_last_modified_datetime_utc,
+       d.is_enabled,
+       d.job_category_name,
+	   d.Frequency
+	   
+	   FROM @Result r
+INNER JOIN Detail d ON r.job_id = d.sql_server_agent_job_id_guid
+Where Cast(r.job_start_time_utc as Date) &gt;= @Today</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Source]"
+                      connectionManagerRefId="Package.ConnectionManagers[Source]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[ServerName]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ServerName]"
+                          length="128"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[ServerName]"
+                          name="ServerName"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[sql_server_agent_job_id_guid]"
+                          dataType="guid"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[sql_server_agent_job_id_guid]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[sql_server_agent_job_id_guid]"
+                          name="sql_server_agent_job_id_guid"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[sql_server_agent_job_name]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[sql_server_agent_job_name]"
+                          length="128"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[sql_server_agent_job_name]"
+                          name="sql_server_agent_job_name"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_start_time_utc]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_start_time_utc]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_start_time_utc]"
+                          name="job_start_time_utc"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_failure_time_utc]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_failure_time_utc]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_failure_time_utc]"
+                          name="job_failure_time_utc"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_failure_step_number]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_failure_step_number]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_failure_step_number]"
+                          name="job_failure_step_number"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_failure_step_name]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_failure_step_name]"
+                          length="128"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_failure_step_name]"
+                          name="job_failure_step_name"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_failure_message]"
+                          dataType="nText"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_failure_message]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_failure_message]"
+                          name="job_failure_message"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_step_failure_message]"
+                          dataType="nText"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_step_failure_message]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_step_failure_message]"
+                          name="job_step_failure_message"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_step_severity]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_step_severity]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_step_severity]"
+                          name="job_step_severity"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_create_datetime_utc]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_create_datetime_utc]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_create_datetime_utc]"
+                          name="job_create_datetime_utc"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_last_modified_datetime_utc]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_last_modified_datetime_utc]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_last_modified_datetime_utc]"
+                          name="job_last_modified_datetime_utc"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[is_enabled]"
+                          dataType="ui1"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[is_enabled]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[is_enabled]"
+                          name="is_enabled"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_category_name]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_category_name]"
+                          length="128"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_category_name]"
+                          name="job_category_name"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[Frequency]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Frequency]"
+                          length="2000"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[Frequency]"
+                          name="Frequency"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_id]"
+                          dataType="nText"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_id]"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].Columns[job_id]"
+                          name="job_id"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ServerName]"
+                          dataType="wstr"
+                          length="128"
+                          name="ServerName" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[sql_server_agent_job_id_guid]"
+                          dataType="guid"
+                          name="sql_server_agent_job_id_guid" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[sql_server_agent_job_name]"
+                          dataType="wstr"
+                          length="128"
+                          name="sql_server_agent_job_name" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_start_time_utc]"
+                          dataType="dbTimeStamp"
+                          name="job_start_time_utc" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_failure_time_utc]"
+                          dataType="dbTimeStamp"
+                          name="job_failure_time_utc" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_failure_step_number]"
+                          dataType="i4"
+                          name="job_failure_step_number" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_failure_step_name]"
+                          dataType="wstr"
+                          length="128"
+                          name="job_failure_step_name" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_failure_message]"
+                          dataType="nText"
+                          name="job_failure_message" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_step_failure_message]"
+                          dataType="nText"
+                          name="job_step_failure_message" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_step_severity]"
+                          dataType="i4"
+                          name="job_step_severity" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_create_datetime_utc]"
+                          dataType="dbTimeStamp"
+                          name="job_create_datetime_utc" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_last_modified_datetime_utc]"
+                          dataType="dbTimeStamp"
+                          name="job_last_modified_datetime_utc" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[is_enabled]"
+                          dataType="ui1"
+                          name="is_enabled" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_category_name]"
+                          dataType="wstr"
+                          length="128"
+                          name="job_category_name" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Frequency]"
+                          dataType="nText"
+                          name="Frequency" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job_id]"
+                          dataType="nText"
+                          name="job_id" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_id]"
+                          dataType="nText"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_id]"
+                          name="job_id" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ServerName]"
+                          dataType="wstr"
+                          length="128"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ServerName]"
+                          name="ServerName" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[sql_server_agent_job_id_guid]"
+                          dataType="guid"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[sql_server_agent_job_id_guid]"
+                          name="sql_server_agent_job_id_guid" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[sql_server_agent_job_name]"
+                          dataType="wstr"
+                          length="128"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[sql_server_agent_job_name]"
+                          name="sql_server_agent_job_name" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_start_time_utc]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_start_time_utc]"
+                          name="job_start_time_utc" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_failure_time_utc]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_failure_time_utc]"
+                          name="job_failure_time_utc" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_failure_step_number]"
+                          dataType="i4"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_failure_step_number]"
+                          name="job_failure_step_number" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_failure_step_name]"
+                          dataType="wstr"
+                          length="128"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_failure_step_name]"
+                          name="job_failure_step_name" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_failure_message]"
+                          dataType="nText"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_failure_message]"
+                          name="job_failure_message" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_step_failure_message]"
+                          dataType="nText"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_step_failure_message]"
+                          name="job_step_failure_message" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_step_severity]"
+                          dataType="i4"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_step_severity]"
+                          name="job_step_severity" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_create_datetime_utc]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_create_datetime_utc]"
+                          name="job_create_datetime_utc" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_last_modified_datetime_utc]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_last_modified_datetime_utc]"
+                          name="job_last_modified_datetime_utc" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[is_enabled]"
+                          dataType="ui1"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[is_enabled]"
+                          name="is_enabled" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_category_name]"
+                          dataType="wstr"
+                          length="128"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job_category_name]"
+                          name="job_category_name" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Frequency]"
+                          dataType="nText"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Frequency]"
+                          name="Frequency" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Foreach Loop Container\Insert Data Into STG.Paths[OLE DB Source Output]"
+                  endId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Foreach Loop Container\Load Data And Send Email"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{0814E22C-00C6-40BE-8700-0A8E2A6B650A}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load Data And Send Email"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{D6BE10A8-3A6D-483F-8E1A-9F3C5D4E1EF5}"
+              SQLTask:SqlStatementSource=" EXEC DBAudit.dbo.Usp_Job_Failure_Alert" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Foreach Loop Container\Truncate STG Table"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{7C4C0FC7-1597-47DE-8C36-B9B36EDE4D23}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Truncate STG Table"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{D6BE10A8-3A6D-483F-8E1A-9F3C5D4E1EF5}"
+              SQLTask:SqlStatementSource="Truncate Table dbo.tbl_FailedJobDetail_STG" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Foreach Loop Container.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{36227DC3-0AE7-47AE-8968-67B2E505329C}"
+          DTS:From="Package\Foreach Loop Container\Insert Data Into STG"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Foreach Loop Container\Load Data And Send Email" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Foreach Loop Container.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{E49D0AC5-7AF1-4BE3-8FE7-C0B1658DC614}"
+          DTS:From="Package\Foreach Loop Container\Truncate STG Table"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\Foreach Loop Container\Insert Data Into STG" />
+      </DTS:PrecedenceConstraints>
+      <DTS:ForEachVariableMappings>
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{4B67660A-17CF-4D5F-8654-9AE1D1A04081}"
+          DTS:ObjectName="{4B67660A-17CF-4D5F-8654-9AE1D1A04081}"
+          DTS:ValueIndex="0"
+          DTS:VariableName="User::ServerName" />
+      </DTS:ForEachVariableMappings>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\List Of Servers"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{4B41F2A9-13D1-4421-AFE1-8D29DCB9E80D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="List Of Servers"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{D6BE10A8-3A6D-483F-8E1A-9F3C5D4E1EF5}"
+          SQLTask:SqlStatementSource="&#xA;Select ServerName FRom dbo.tblServerDetail&#xA;WHere Isactive = 1"
+          SQLTask:ResultType="ResultSetType_Rowset" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::ConnectionVariable" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{F99CE3AB-3936-4E80-A1EF-CA8ECE632828}"
+      DTS:From="Package\List Of Servers"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Foreach Loop Container" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{531B37FF-8A48-41FD-9E89-C8C147BD073A}"
+      DTS:EventID="358218600"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{DFA2BB2F-F3B5-4107-9D5C-82C9A76AC665}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\Send Mail Task"
+          DTS:CreationName="Microsoft.SendMailTask"
+          DTS:Description="Send Mail Task"
+          DTS:DTSID="{A3D27864-E0B8-4D75-9ADD-CD17DBB8AF78}"
+          DTS:ExecutableType="Microsoft.SendMailTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Send Mail Task">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="MessageSource">"FreshService_JobFailure_Alert Package Failed"+"!"+"\n"+"Error Details:"+"\n"+"On Server : "+ @[System::MachineName]+"\n\n"+"Package Name : "+@[System::PackageName]+".dtsx" +"\n\n"+ "Error Description : "+@[System::ErrorDescription]+"\n\n"</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SendMailTask:SendMailTaskData
+              SendMailTask:SMTPServer="{835DDDA4-5CF0-48D4-B88E-60D3E2A740E4}"
+              SendMailTask:From="ITDBAs@impaccompanies.com"
+              SendMailTask:To="satish.chaudhary@impacmail.com;deepesh.kumar@impacmail.com"
+              SendMailTask:Subject="Failed - FreshService_JobFailureAlert"
+              SendMailTask:MessageSource="FreshService_JobFailure_Alert Package Failed!&#xA;Error Details:&#xA;On Server : SLAYNE-ED01&#xA;&#xA;Package Name : FreshService_JobFailure_Alert.dtsx&#xA;&#xA;Error Description : &#xA;&#xA;" xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\Foreach Loop Container\Insert Data Into STG"
+          TopLeft="39.0000003973643,143.733333760367" />
+        <NodeLayout
+          Size="211.2,41.6"
+          Id="Package\Foreach Loop Container\Load Data And Send Email"
+          TopLeft="23.8333334989018,235.733333760368" />
+        <NodeLayout
+          Size="177.6,41.6"
+          Id="Package\Foreach Loop Container\Truncate STG Table"
+          TopLeft="66.9999994039536,25.0666667148802" />
+        <EdgeLayout
+          Id="Package\Foreach Loop Container.PrecedenceConstraints[Constraint]"
+          TopLeft="129.016666948133,185.333333760367">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.4000000000001"
+              Start="0,0"
+              End="0,42.9000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.9000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Foreach Loop Container.PrecedenceConstraints[Constraint 1]"
+          TopLeft="155.799999403954,66.6666667148802">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-27.1999990065893,77.0666670454873"
+              Start="0,0"
+              End="-27.1999990065893,69.5666670454873">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.5333335227437" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,34.5333335227437"
+                    Point2="0,38.5333335227437"
+                    Point3="-4,38.5333335227437" />
+                  <mssgle:LineSegment
+                    End="-23.1999990065893,38.5333335227437" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-23.1999990065893,38.5333335227437"
+                    Point2="-27.1999990065893,38.5333335227437"
+                    Point3="-27.1999990065893,42.5333335227437" />
+                  <mssgle:LineSegment
+                    End="-27.1999990065893,69.5666670454873" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="356.8,332"
+          Size="356.8,375.2"
+          Id="Package\Foreach Loop Container"
+          TopLeft="156.166658454472,180.76666832659" />
+        <NodeLayout
+          Size="147.2,41.6"
+          Id="Package\List Of Servers"
+          TopLeft="225.833325054911,25.866667603387" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="299.433325054911,67.466667603387">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="35.1333333995607,113.300000723203"
+              Start="0,0"
+              End="35.1333333995607,105.800000723203">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.6500003616013" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,52.6500003616013"
+                    Point2="0,56.6500003616013"
+                    Point3="4,56.6500003616013" />
+                  <mssgle:LineSegment
+                    End="31.1333333995607,56.6500003616013" />
+                  <mssgle:CubicBezierSegment
+                    Point1="31.1333333995607,56.6500003616013"
+                    Point2="35.1333333995607,56.6500003616013"
+                    Point3="35.1333333995607,60.6500003616013" />
+                  <mssgle:LineSegment
+                    End="35.1333333995607,105.800000723203" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="155,42"
+          Id="Package.EventHandlers[OnError]\Send Mail Task"
+          TopLeft="457,108" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\Foreach Loop Container\Insert Data Into STG">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="176.8,41.6"
+          Id="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination"
+          TopLeft="234,247" />
+        <NodeLayout
+          Size="156.8,41.6"
+          Id="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source"
+          TopLeft="174,74" />
+        <EdgeLayout
+          Id="Package\Foreach Loop Container\Insert Data Into STG.Paths[OLE DB Source Output]"
+          TopLeft="252.5,116">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="70,131"
+              Start="0,0"
+              End="70,123.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,61.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,61.5"
+                    Point2="0,65.5"
+                    Point3="4,65.5" />
+                  <mssgle:LineSegment
+                    End="66,65.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="66,65.5"
+                    Point2="70,65.5"
+                    Point3="70,69.5" />
+                  <mssgle:LineSegment
+                    End="70,123.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Foreach Loop Container\Insert Data Into STG\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

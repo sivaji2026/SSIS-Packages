@@ -1,0 +1,2470 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/18/2023 7:51:10 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SLAYNE-L1002"
+  DTS:CreatorName="IMPACCOMPANIES\SLayne"
+  DTS:DTSID="{BF827874-B272-49DC-9C19-1A0A026E4FAE}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.948.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="BrokeredLoanGLImport"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="1"
+  DTS:VersionBuild="44"
+  DTS:VersionGUID="{213F22BF-ACAE-40D4-922F-FA063E5BE0A0}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[BrokeredLoanGLImport]"
+      DTS:CreationName="FLATFILE"
+      DTS:Description="Combined Journal Entries"
+      DTS:DTSID="{cbccab22-5459-4e38-9ead-1f6ff971b3ce}"
+      DTS:ObjectName="BrokeredLoanGLImport">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Package::BrokeredLoanGLImport_ConnectionString]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\SSIS\BrokeredLoanGLImport\BrokeredLoanGLImport.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="funding_id"
+              DTS:DTSID="{0966AB2B-F803-4DA4-8666-3D6B11914D0D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="created_date"
+              DTS:DTSID="{EEE98CE2-7C9C-490B-8EC2-539CBE77E5FF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="loan_number"
+              DTS:DTSID="{BC33109F-7517-4D0C-8CE7-17CEAAA87F32}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="gl_code"
+              DTS:DTSID="{FDC16339-EA01-4965-8408-83C7490D1CEF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="debit"
+              DTS:DTSID="{1E2AB9B6-A023-4819-B725-D2327362F36A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="credit"
+              DTS:DTSID="{995AED8B-D75F-411D-B21A-1658B9D64815}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="description"
+              DTS:DTSID="{88B2E4F8-6054-44F7-9CF3-9297181C148E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="borrower_last"
+              DTS:DTSID="{17A551C4-FA51-4C8F-B944-DBD9BD53A4C9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="stage"
+              DTS:DTSID="{A08FE4B2-DAEE-436C-ADA0-E901ED08141D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="funding_date"
+              DTS:DTSID="{43A38E06-BFBF-494C-AE44-32507FF5F220}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="orig_channel"
+              DTS:DTSID="{02286A36-E228-4F66-8132-F162B206C6CC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="gl_processing_status_id"
+              DTS:DTSID="{E7CB8101-7721-4FDC-94B0-D58B64C84D9C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="gl_upload_date"
+              DTS:DTSID="{49AD3BC3-5A70-4240-B1FB-7B1E77B89B14}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="journal_ctrl_num"
+              DTS:DTSID="{3BEAD0F3-1978-454C-B8A2-38054743EFFE}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[IMPACDW.OLEDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{B76904B7-CA86-4756-8518-1B027A2380E4}"
+      DTS:ObjectName="IMPACDW.OLEDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=STGDW\STGDWINST01;User ID=ssis_etl;Initial Catalog=IMPACDW;Provider=SQLOLEDB.1;Persist Security Info=True;Application Name=SSIS-Package-{B76904B7-CA86-4756-8518-1B027A2380E4}IMPACDW.OLEDB;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAnn0Q0YOANECRY8cFfOTl0QAAAAACAAAAAAAQZgAAAAEAACAAAABLwi2n5ygUjAeTe2VzuMNMxbtJ3jxABfn9NdqxydY9BAAAAAAOgAAAAAIAACAAAADeVsi3zWh+n+dcHMKVD5zMICBiCi5bl8QchOSPXoWxKSAAAADC1k2rFAah/zrjE5oOXR3SIegTwi4ZMvN/8IQ5WP+yqEAAAABE3aWzumAocM+yBVyd5hpcaYZK4e09QjLrUQBDtyCCC07VhTyb0eek0Nf0bHJ9dvYLQvT0RW8PMF4KZRXrS43G</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ImpacETL.OLEDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{ae9fcf37-b6fd-4a37-aaf7-e7d5f19ef521}"
+      DTS:ObjectName="ImpacETL.OLEDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=EPICORTEST\INST01;Initial Catalog=ImpacETL;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{ae9fcf37-b6fd-4a37-aaf7-e7d5f19ef521}ImpacETL.OLEDB;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SMTP]"
+      DTS:CreationName="SMTP"
+      DTS:Description="Global SMTP"
+      DTS:DTSID="{87DF71BE-BD19-4A5A-9460-FF55D3B5BE76}"
+      DTS:ObjectName="SMTP">
+      <DTS:ObjectData>
+        <SmtpConnectionManager
+          ConnectionString="SmtpServer=OpenRelay;UseWindowsAuthentication=False;EnableSsl=False;"
+          ConnectByProxy="False" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{2CC7E72F-C0E3-4B4B-ABD4-22AE0CFFA01E}"
+      DTS:ObjectName="BrokeredLoanGLImport_ConnectionString"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">C:\SSIS\BrokeredLoanGLImport\BrokeredLoanGLImport.csv</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="7"
+      DTS:DTSID="{739E1789-60CC-4B8B-A802-5AFFCD0A064A}"
+      DTS:ObjectName="ConfigurationRunForDate">
+      <DTS:Property
+        DTS:DataType="7"
+        DTS:Name="ParameterValue">1/3/2023 1:41:00 PM</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{B9457072-9BDE-42FF-9AA9-CDFA00066A94}"
+      DTS:ObjectName="SendJournalFailureDetailsMail_BCCLine">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">slayne@impacmail.com</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{8CDF65E4-43E9-406E-A6A8-9A34FE4B3814}"
+      DTS:ObjectName="SendJournalFailureDetailsMail_CCLine">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">slayne@impacmail.com</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{C620870B-BC55-4CCF-B3CB-428C69136F6F}"
+      DTS:ObjectName="SendJournalFailureDetailsMail_FromLine"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">SSIS.DTS.Package@impaccompanies.com</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{8A19A33D-9F50-4A9F-8A81-D8B31781AD07}"
+      DTS:ObjectName="SendJournalFailureDetailsMail_ToLine"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">slayne@impacmail.com</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{6E1C1C99-AE5C-4091-8FE7-89718DCEB732}"
+      DTS:ObjectName="SendJournalSuccessDetailsMail_BCCLine">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">slayne@impacmail.com</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{B9DD2604-6713-4514-9F66-F07A7CC1E7FB}"
+      DTS:ObjectName="SendJournalSuccessDetailsMail_CCLine">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">slayne@impacmail.com</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{AFC1B92E-A026-4973-A709-EF0D6CC02291}"
+      DTS:ObjectName="SendJournalSuccessDetailsMail_FileAttachments"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">C:\SSIS\BrokeredLoanGLImport\BrokeredLoanGLImport.csv</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{7AE841C1-89B4-4AAB-BB7F-9449B39D4E9C}"
+      DTS:ObjectName="SendJournalSuccessDetailsMail_FromLine"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">SSIS.DTS.Package@impaccompanies.com</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{D3AEC0A2-715F-49FF-A33B-05D015B19A47}"
+      DTS:ObjectName="SendJournalSuccessDetailsMail_ToLine"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">slayne@impacmail.com</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{61ECBC1E-F25D-403A-82D8-8DE580BC7774}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="AcctMailBCc">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C1B149CD-4D3E-4EE0-AA59-79BFDE29DE65}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="AcctMailCc">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C6428C0B-FCC5-4E29-B0C3-AAE1E353D6E6}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="AcctMailTo">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{82799AD1-2E5D-4C9B-801C-D99F179E86B7}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;delete from SSIS.brokered_fundings where funding_date = cast('&quot; + @[User::RunForDateFormatted] + &quot;' as date)&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ClearWorkForRunDateSQL">
+      <DTS:VariableValue
+        DTS:DataType="8">delete from SSIS.brokered_fundings where funding_date = cast('1/18/2023 7:59:22 AM' as date)</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D2A93403-D1EF-4EC5-9329-86BC68EB5F4F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ConfigurationRunForDate">
+      <DTS:VariableValue
+        DTS:DataType="7">1/18/2023 8:04:06 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{6DC2FC1A-BF3B-4F9C-B33A-CFB172B58323}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="LOS_JournalNumber">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5902AF58-23CC-4918-A183-7EF05941FE45}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="LOS_OutputMessage">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{EF975809-EFE8-48E5-8E99-76B5D7037562}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="MailBCc">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{126EA532-28D3-454C-B58A-B08D1D295F25}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="MailCc">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{65751DA6-D7BE-45C6-97D4-FD0E62974463}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="MailFrom">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F2F09691-9520-48E7-B2E1-F188A13F41B1}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="MailTo">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{56279A6C-7A70-4AF4-8CBA-71ABD25C83D4}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;BrokeredLoanGLImport&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="PkgDesc">
+      <DTS:VariableValue
+        DTS:DataType="8">BrokeredLoanGLImport</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F7453C5A-822F-4B8F-9124-D2280D188497}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RunForDate">
+      <DTS:VariableValue
+        DTS:DataType="7">1/18/2023 7:59:22 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{45C1894D-DC81-4AC9-A0FB-E15F8A93F94C}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="(DT_WSTR, 30) @[User::RunForDate]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="RunForDateFormatted">
+      <DTS:VariableValue
+        DTS:DataType="8">1/18/2023 7:59:22 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1D983C43-9BBB-4485-9426-2ADC32A8C1A7}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;select * from SSIS.brokered_fundings where funding_date = cast('&quot; + @[User::RunForDateFormatted] + &quot;' as date) and gl_processing_status_id = 2&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SelectProcessedWorkSQL">
+      <DTS:VariableValue
+        DTS:DataType="8">select * from SSIS.brokered_fundings where funding_date = cast('1/18/2023 7:59:22 AM' as date) and gl_processing_status_id = 2</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C0B83837-B332-4E98-82ED-8FA0A8039AED}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SystemDate">
+      <DTS:VariableValue
+        DTS:DataType="7">1/26/2023 8:55:53 AM</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Clear Staging Execute SQL Task"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{59FA44C3-4793-4CF1-BA24-6975872198EE}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Clear Staging Execute SQL Task"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{ae9fcf37-b6fd-4a37-aaf7-e7d5f19ef521}"
+          SQLTask:SqlStatementSource="truncate table SSIS.brokered_fundings_stage" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Clear Work for RunFor Date Execute SQL Task"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{D32C6784-7710-4E93-AF86-456AF2DC75DE}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Clear Work for RunFor Date Execute SQL Task"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{ae9fcf37-b6fd-4a37-aaf7-e7d5f19ef521}"
+          SQLTask:SqlStmtSourceType="Variable"
+          SQLTask:SqlStatementSource="User::ClearWorkForRunDateSQL" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Create Extract for Email Data Flow Task"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{D2BA5168-10DD-44B3-831C-874FCB01CE78}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Create Extract for Email Data Flow Task"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Create Extract for Email Data Flow Task\Derived Column 1"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Updates column values using expressions"
+              localeId="1033"
+              name="Derived Column 1"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Create Extract for Email Data Flow Task\Derived Column 1.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Derived Column 1.Inputs[Derived Column Input].Columns[gl_code]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="gl_code"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[gl_code]"
+                      name="gl_code" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Create Extract for Email Data Flow Task\Derived Column 1.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Create Extract for Email Data Flow Task\Derived Column 1.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Derived Column 1.Outputs[Derived Column Output].Columns[qual_gl_code]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="53"
+                      lineageId="Package\Create Extract for Email Data Flow Task\Derived Column 1.Outputs[Derived Column Output].Columns[qual_gl_code]"
+                      name="qual_gl_code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">"=\"" + #{Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[gl_code]} + "\""</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"=\"" + gl_code + "\""</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Create Extract for Email Data Flow Task\Derived Column 1.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Create Extract for Email Data Flow Task\Derived Column 1.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Create Extract for Email Data Flow Task\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Create Extract for Email Data Flow Task\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Create Extract for Email Data Flow Task\Flat File Destination"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Flat File Destination"
+              localeId="1033"
+              name="Flat File Destination"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[BrokeredLoanGLImport]"
+                  connectionManagerRefId="Package.ConnectionManagers[BrokeredLoanGLImport]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].Columns[funding_id]"
+                      cachedDataType="i4"
+                      cachedName="funding_id"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[funding_id]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[funding_id]" />
+                    <inputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].Columns[created_date]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="created_date"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[created_date]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[created_date]" />
+                    <inputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].Columns[loan_number]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="loan_number"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[loan_number]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[loan_number]" />
+                    <inputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].Columns[debit]"
+                      cachedDataType="cy"
+                      cachedName="debit"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[debit]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[debit]" />
+                    <inputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].Columns[credit]"
+                      cachedDataType="cy"
+                      cachedName="credit"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[credit]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[credit]" />
+                    <inputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].Columns[description]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="description"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[description]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[description]" />
+                    <inputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].Columns[borrower_last]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="borrower_last"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[borrower_last]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[borrower_last]" />
+                    <inputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].Columns[stage]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="stage"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[stage]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[stage]" />
+                    <inputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].Columns[funding_date]"
+                      cachedDataType="dbDate"
+                      cachedName="funding_date"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[funding_date]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[funding_date]" />
+                    <inputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].Columns[orig_channel]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="orig_channel"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[orig_channel]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[orig_channel]" />
+                    <inputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].Columns[gl_processing_status_id]"
+                      cachedDataType="i4"
+                      cachedName="gl_processing_status_id"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[gl_processing_status_id]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[gl_processing_status_id]" />
+                    <inputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].Columns[gl_upload_date]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="gl_upload_date"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[gl_upload_date]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[gl_upload_date]" />
+                    <inputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].Columns[journal_ctrl_num]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="journal_ctrl_num"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[journal_ctrl_num]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[journal_ctrl_num]" />
+                    <inputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].Columns[qual_gl_code]"
+                      cachedDataType="wstr"
+                      cachedLength="53"
+                      cachedName="qual_gl_code"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[gl_code]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\Derived Column 1.Outputs[Derived Column Output].Columns[qual_gl_code]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[funding_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="funding_id" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[created_date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="created_date" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[loan_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="loan_number" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[gl_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="gl_code" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[debit]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="debit" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[credit]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="credit" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[description]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="description" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[borrower_last]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="borrower_last" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[stage]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="stage" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[funding_date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="funding_date" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[orig_channel]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="orig_channel" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[gl_processing_status_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="gl_processing_status_id" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[gl_upload_date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="gl_upload_date" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[journal_ctrl_num]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="journal_ctrl_num" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\Create Extract for Email Data Flow Task\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable">User::SelectProcessedWorkSQL</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[ImpacETL.OLEDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[ImpacETL.OLEDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[funding_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[funding_id]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[funding_id]"
+                      name="funding_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[created_date]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[created_date]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[created_date]"
+                      name="created_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[loan_number]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[loan_number]"
+                      length="50"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[loan_number]"
+                      name="loan_number"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[gl_code]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[gl_code]"
+                      length="50"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[gl_code]"
+                      name="gl_code"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[debit]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[debit]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[debit]"
+                      name="debit"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[credit]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[credit]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[credit]"
+                      name="credit"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[description]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[description]"
+                      length="100"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[description]"
+                      name="description"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[borrower_last]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[borrower_last]"
+                      length="50"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[borrower_last]"
+                      name="borrower_last"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[stage]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[stage]"
+                      length="50"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[stage]"
+                      name="stage"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[funding_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[funding_date]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[funding_date]"
+                      name="funding_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[orig_channel]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[orig_channel]"
+                      length="50"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[orig_channel]"
+                      name="orig_channel"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[gl_processing_status_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[gl_processing_status_id]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[gl_processing_status_id]"
+                      name="gl_processing_status_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[gl_upload_date]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[gl_upload_date]"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[gl_upload_date]"
+                      name="gl_upload_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[journal_ctrl_num]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[journal_ctrl_num]"
+                      length="50"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[journal_ctrl_num]"
+                      name="journal_ctrl_num"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[funding_id]"
+                      dataType="i4"
+                      name="funding_id" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[created_date]"
+                      dataType="dbTimeStamp"
+                      name="created_date" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[loan_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="loan_number" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[gl_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="gl_code" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[debit]"
+                      dataType="cy"
+                      name="debit" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[credit]"
+                      dataType="cy"
+                      name="credit" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[description]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="description" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[borrower_last]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="borrower_last" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[stage]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="stage" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[funding_date]"
+                      dataType="dbDate"
+                      name="funding_date" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[orig_channel]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="orig_channel" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[gl_processing_status_id]"
+                      dataType="i4"
+                      name="gl_processing_status_id" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[gl_upload_date]"
+                      dataType="dbTimeStamp"
+                      name="gl_upload_date" />
+                    <externalMetadataColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[journal_ctrl_num]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="journal_ctrl_num" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[funding_id]"
+                      dataType="i4"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[funding_id]"
+                      name="funding_id" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[created_date]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[created_date]"
+                      name="created_date" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[loan_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[loan_number]"
+                      name="loan_number" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[gl_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[gl_code]"
+                      name="gl_code" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[debit]"
+                      dataType="cy"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[debit]"
+                      name="debit" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[credit]"
+                      dataType="cy"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[credit]"
+                      name="credit" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[description]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[description]"
+                      name="description" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[borrower_last]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[borrower_last]"
+                      name="borrower_last" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[stage]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[stage]"
+                      name="stage" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[funding_date]"
+                      dataType="dbDate"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[funding_date]"
+                      name="funding_date" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[orig_channel]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[orig_channel]"
+                      name="orig_channel" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[gl_processing_status_id]"
+                      dataType="i4"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[gl_processing_status_id]"
+                      name="gl_processing_status_id" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[gl_upload_date]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[gl_upload_date]"
+                      name="gl_upload_date" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[journal_ctrl_num]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[journal_ctrl_num]"
+                      name="journal_ctrl_num" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Create Extract for Email Data Flow Task.Paths[Derived Column Output]"
+              endId="Package\Create Extract for Email Data Flow Task\Flat File Destination.Inputs[Flat File Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Create Extract for Email Data Flow Task\Derived Column 1.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Create Extract for Email Data Flow Task.Paths[OLE DB Source Output]"
+              endId="Package\Create Extract for Email Data Flow Task\Derived Column 1.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\Create Extract for Email Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Import Fundings into ETL Staging table"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{8a04d315-0563-4e61-ad3f-b4d8eade3a63}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Import Fundings into ETL Staging table"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <pipeline
+          BLOBTempStoragePath=""
+          bufferTempStoragePath=""
+          version="1">
+          <components>
+            <component
+              refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Brokered Loan Fees OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">execute IMPACDW_ENCOMPASSDB.SSIS.GetFundBrokeredLoanFees @funded_date = ?</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping">"@funded_date:Input",{F7453C5A-822F-4B8F-9124-D2280D188497};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[IMPACDW.OLEDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[IMPACDW.OLEDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[gl_code]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[gl_code]"
+                      length="50"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[gl_code]"
+                      name="gl_code"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[stage]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[stage]"
+                      length="50"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[stage]"
+                      name="stage"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[loan_number]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[loan_number]"
+                      length="50"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[loan_number]"
+                      name="loan_number"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[debit]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[debit]"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[debit]"
+                      name="debit"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[credit]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[credit]"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[credit]"
+                      name="credit"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[description]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[description]"
+                      length="50"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[description]"
+                      name="description"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[borrower_last]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[borrower_last]"
+                      length="50"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[borrower_last]"
+                      name="borrower_last"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[funding_date]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[funding_date]"
+                      length="50"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[funding_date]"
+                      name="funding_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[orig_channel]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[orig_channel]"
+                      length="50"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[orig_channel]"
+                      name="orig_channel"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[gl_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="gl_code" />
+                    <externalMetadataColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[stage]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="stage" />
+                    <externalMetadataColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[loan_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="loan_number" />
+                    <externalMetadataColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[debit]"
+                      dataType="cy"
+                      name="debit" />
+                    <externalMetadataColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[credit]"
+                      dataType="cy"
+                      name="credit" />
+                    <externalMetadataColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[description]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="description" />
+                    <externalMetadataColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[borrower_last]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="borrower_last" />
+                    <externalMetadataColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[funding_date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="funding_date" />
+                    <externalMetadataColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[orig_channel]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="orig_channel" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[loan_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[loan_number]"
+                      name="loan_number" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[gl_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[gl_code]"
+                      name="gl_code" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[debit]"
+                      dataType="cy"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[debit]"
+                      name="debit" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[credit]"
+                      dataType="cy"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[credit]"
+                      name="credit" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[description]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[description]"
+                      name="description" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[borrower_last]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[borrower_last]"
+                      name="borrower_last" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[stage]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[stage]"
+                      name="stage" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[funding_date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[funding_date]"
+                      name="funding_date" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[orig_channel]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[orig_channel]"
+                      name="orig_channel" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Staging OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[SSIS].[brokered_fundings_stage]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[ImpacETL.OLEDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[ImpacETL.OLEDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[loan_number]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="loan_number"
+                      externalMetadataColumnId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[loan_number]"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[loan_number]" />
+                    <inputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[funding_date]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="funding_date"
+                      externalMetadataColumnId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[funding_date]"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[funding_date]" />
+                    <inputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[borrower_last]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="borrower_last"
+                      externalMetadataColumnId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[borrower_last]"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[borrower_last]" />
+                    <inputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[orig_channel]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="orig_channel"
+                      externalMetadataColumnId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[orig_channel]"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[orig_channel]" />
+                    <inputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[gl_code]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="gl_code"
+                      externalMetadataColumnId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[gl_code]"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[gl_code]" />
+                    <inputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[debit]"
+                      cachedDataType="cy"
+                      cachedName="debit"
+                      externalMetadataColumnId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[debit]"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[debit]" />
+                    <inputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[credit]"
+                      cachedDataType="cy"
+                      cachedName="credit"
+                      externalMetadataColumnId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[credit]"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[credit]" />
+                    <inputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[description]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="description"
+                      externalMetadataColumnId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[description]"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[description]" />
+                    <inputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[stage]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="stage"
+                      externalMetadataColumnId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[stage]"
+                      lineageId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output].Columns[stage]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[loan_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="loan_number" />
+                    <externalMetadataColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[funding_date]"
+                      dataType="dbDate"
+                      name="funding_date" />
+                    <externalMetadataColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[borrower_last]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="borrower_last" />
+                    <externalMetadataColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[orig_channel]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="orig_channel" />
+                    <externalMetadataColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[gl_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="gl_code" />
+                    <externalMetadataColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[debit]"
+                      dataType="cy"
+                      name="debit" />
+                    <externalMetadataColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[credit]"
+                      dataType="cy"
+                      name="credit" />
+                    <externalMetadataColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[description]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="description" />
+                    <externalMetadataColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[stage]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="stage" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Import Fundings into ETL Staging table.Paths[OLE DB Source Output]"
+              endId="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load Staging to Work Execute SQL Task"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{278E431C-25C1-41CF-B3AC-7E5216E6846F}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Staging to Work Execute SQL Task"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{ae9fcf37-b6fd-4a37-aaf7-e7d5f19ef521}"
+          SQLTask:SqlStatementSource="execute SSIS.sp_FundingLOSBrokeredLoanLoadWork" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Perform LOS GL Import"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{ca2935f1-bf2d-48d5-8071-707f3eb682be}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Perform LOS GL Import"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:EventHandlers>
+        <DTS:EventHandler
+          DTS:refId="Package\Perform LOS GL Import.EventHandlers[OnError]"
+          DTS:CreationName="OnError"
+          DTS:DTSID="{3d5c2daf-5cbe-4566-93f7-479f9dd26693}"
+          DTS:EventID="507658228"
+          DTS:EventName="OnError"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{f1b2c609-b555-4f8a-9039-0d94308426e8}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\Perform LOS GL Import.EventHandlers[OnError]\Send OnError Journal Details Mail"
+              DTS:CreationName="Microsoft.SendMailTask"
+              DTS:Description="Send Mail Task"
+              DTS:DTSID="{024c5d80-f33d-467c-a1e1-2885fe70079d}"
+              DTS:ExecutableType="Microsoft.SendMailTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Send OnError Journal Details Mail"
+              DTS:TaskContact="Send Mail Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="BCCLine">@[$Package::SendJournalFailureDetailsMail_BCCLine]</DTS:PropertyExpression>
+              <DTS:PropertyExpression
+                DTS:Name="CCLine">@[$Package::SendJournalFailureDetailsMail_CCLine]</DTS:PropertyExpression>
+              <DTS:PropertyExpression
+                DTS:Name="FromLine">@[$Package::SendJournalFailureDetailsMail_FromLine]</DTS:PropertyExpression>
+              <DTS:PropertyExpression
+                DTS:Name="MessageSource">"Import failed. Message: [" + @[User::LOS_OutputMessage] + "]."</DTS:PropertyExpression>
+              <DTS:PropertyExpression
+                DTS:Name="Subject">"Import failure. for " +  @[User::RunForDateFormatted]</DTS:PropertyExpression>
+              <DTS:PropertyExpression
+                DTS:Name="ToLine">@[$Package::SendJournalFailureDetailsMail_ToLine]</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SendMailTask:SendMailTaskData
+                  SendMailTask:SMTPServer="{87DF71BE-BD19-4A5A-9460-FF55D3B5BE76}"
+                  SendMailTask:From="SSIS.DTS.Package@impaccompanies.com"
+                  SendMailTask:To="slayne@impacmail.com"
+                  SendMailTask:CC="slayne@impacmail.com"
+                  SendMailTask:BCC="slayne@impacmail.com"
+                  SendMailTask:Subject="Import failure. for 1/18/2023 7:59:22 AM"
+                  SendMailTask:MessageSource="Import failed. Message: []." xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+      </DTS:EventHandlers>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{ae9fcf37-b6fd-4a37-aaf7-e7d5f19ef521}"
+          SQLTask:SqlStatementSource="EXEC SSIS.spF_FundingLOSBrokeredEpicorImport ?, ? Output, ? Output" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::LOS_OutputMessage"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::LOS_JournalNumber"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::RunForDateFormatted"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Run For Date Expression Task"
+      DTS:CreationName="Microsoft.ExpressionTask"
+      DTS:Description="Expression Task"
+      DTS:DTSID="{E5E7D55F-F1D1-4993-B56E-340E134DD796}"
+      DTS:ExecutableType="Microsoft.ExpressionTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Run For Date Expression Task"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExpressionTask
+          Expression="@[User::RunForDate] = ( @[$Package::ConfigurationRunForDate]  &gt; (DT_DATE) &quot;1/1/2000&quot;  ?  @[$Package::ConfigurationRunForDate] :  @[User::SystemDate])" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Send Journal Failure Details Mail"
+      DTS:CreationName="Microsoft.SendMailTask"
+      DTS:Description="Send Mail Task"
+      DTS:DTSID="{874efe1e-da89-4755-89a6-e0accef24112}"
+      DTS:ExecutableType="Microsoft.SendMailTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Send Journal Failure Details Mail"
+      DTS:TaskContact="Send Mail Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:PropertyExpression
+        DTS:Name="BCCLine">@[$Package::SendJournalFailureDetailsMail_BCCLine]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="CCLine">@[$Package::SendJournalFailureDetailsMail_CCLine]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="FromLine">@[$Package::SendJournalFailureDetailsMail_FromLine]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="MessageSource">@[User::PkgDesc] + ". Import failed, LOS Message: [" + @[User::LOS_OutputMessage] + "]"</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="Subject">@[User::PkgDesc] + ". Import failure for " +  @[User::RunForDateFormatted]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="ToLine">@[$Package::SendJournalFailureDetailsMail_ToLine]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SendMailTask:SendMailTaskData
+          SendMailTask:SMTPServer="{87DF71BE-BD19-4A5A-9460-FF55D3B5BE76}"
+          SendMailTask:From="SSIS.DTS.Package@impaccompanies.com"
+          SendMailTask:To="slayne@impacmail.com"
+          SendMailTask:CC="slayne@impacmail.com"
+          SendMailTask:BCC="slayne@impacmail.com"
+          SendMailTask:Subject="BrokeredLoanGLImport. Import failure for 1/18/2023 7:59:22 AM"
+          SendMailTask:MessageSource="BrokeredLoanGLImport. Import failed, LOS Message: []" xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Send Journal Success Details Mail"
+      DTS:CreationName="Microsoft.SendMailTask"
+      DTS:Description="Send Mail Task"
+      DTS:DTSID="{eadfc567-8d7f-4fbe-ac7f-ca0ee2838e8f}"
+      DTS:ExecutableType="Microsoft.SendMailTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Send Journal Success Details Mail"
+      DTS:TaskContact="Send Mail Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:PropertyExpression
+        DTS:Name="BCCLine">@[$Package::SendJournalSuccessDetailsMail_BCCLine]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="CCLine">@[$Package::SendJournalSuccessDetailsMail_CCLine]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="FileAttachments">@[$Package::SendJournalSuccessDetailsMail_FileAttachments]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="FromLine">@[$Package::SendJournalSuccessDetailsMail_FromLine]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="MessageSource">"Detail of funded loan bookings, LOS journal # [" + @[User::LOS_JournalNumber] + "] attached. (If there were no completed entries, the journal # will be empty.)"</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="Subject">@[User::PkgDesc] + " Booking Detail " +  @[User::RunForDateFormatted]</DTS:PropertyExpression>
+      <DTS:PropertyExpression
+        DTS:Name="ToLine">@[$Package::SendJournalSuccessDetailsMail_ToLine]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SendMailTask:SendMailTaskData
+          SendMailTask:SMTPServer="{87DF71BE-BD19-4A5A-9460-FF55D3B5BE76}"
+          SendMailTask:From="SSIS.DTS.Package@impaccompanies.com"
+          SendMailTask:To="slayne@impacmail.com"
+          SendMailTask:CC="slayne@impacmail.com"
+          SendMailTask:BCC="slayne@impacmail.com"
+          SendMailTask:Subject="BrokeredLoanGLImport Booking Detail 1/18/2023 7:59:22 AM"
+          SendMailTask:MessageSource="Detail of funded loan bookings, LOS journal # [] attached. (If there were no completed entries, the journal # will be empty.)" xmlns:SendMailTask="www.microsoft.com/sqlserver/dts/tasks/sendmailtask">
+          <SendMailTask:Attachments
+            SendMailTask:FileName="C:\SSIS\BrokeredLoanGLImport\BrokeredLoanGLImport.csv" />
+        </SendMailTask:SendMailTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{1B5D330B-80C7-4553-9AEC-D477E72CE2D3}"
+      DTS:From="Package\Run For Date Expression Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Clear Staging Execute SQL Task" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{AE8A7D7D-F166-4883-A9A3-261A37D51508}"
+      DTS:From="Package\Clear Staging Execute SQL Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Import Fundings into ETL Staging table" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{0F5E33AC-765F-4AD7-A2AC-42E2C4C51AB8}"
+      DTS:From="Package\Import Fundings into ETL Staging table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Clear Work for RunFor Date Execute SQL Task" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{2C68BFAF-DB5D-4B09-A19F-72BB895AD717}"
+      DTS:From="Package\Load Staging to Work Execute SQL Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Perform LOS GL Import" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{5FFDBF84-1CE6-455A-9F0B-FD4FB6C180AF}"
+      DTS:EvalOp="3"
+      DTS:Expression="@[User::LOS_OutputMessage] == &quot;Success&quot;"
+      DTS:From="Package\Perform LOS GL Import"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Create Extract for Email Data Flow Task" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{3559812E-74F5-4255-B192-428DBD5E5237}"
+      DTS:From="Package\Create Extract for Email Data Flow Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\Send Journal Success Details Mail" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{93E60DF0-7420-40A9-8F80-22ABA5295F68}"
+      DTS:EvalOp="4"
+      DTS:Expression="@[User::LOS_OutputMessage] != &quot;Success&quot;"
+      DTS:From="Package\Perform LOS GL Import"
+      DTS:ObjectName="Constraint 6"
+      DTS:To="Package\Send Journal Failure Details Mail"
+      DTS:Value="1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 7]"
+      DTS:CreationName=""
+      DTS:DTSID="{47775DCE-B4CB-4F60-AE4D-83934D26413F}"
+      DTS:From="Package\Clear Work for RunFor Date Execute SQL Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 7"
+      DTS:To="Package\Load Staging to Work Execute SQL Task" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="230.4,41.6"
+          Id="Package\Clear Staging Execute SQL Task"
+          TopLeft="329.9,107.1" />
+        <NodeLayout
+          Size="263.2,41.6"
+          Id="Package\Create Extract for Email Data Flow Task"
+          TopLeft="5.50000000000009,617.5" />
+        <NodeLayout
+          Size="258.4,41.6"
+          Id="Package\Import Fundings into ETL Staging table"
+          TopLeft="315.9,208.7" />
+        <NodeLayout
+          Size="267.2,41.6"
+          Id="Package\Load Staging to Work Execute SQL Task"
+          TopLeft="311.5,411.9" />
+        <NodeLayout
+          Size="300,44"
+          Id="Package\Perform LOS GL Import"
+          TopLeft="295.1,513.5" />
+        <NodeLayout
+          Size="220,41.6"
+          Id="Package\Run For Date Expression Task"
+          TopLeft="335.1,5.49999999999995" />
+        <NodeLayout
+          Size="231.2,41.6"
+          Id="Package\Send Journal Failure Details Mail"
+          TopLeft="329.5,617.5" />
+        <NodeLayout
+          Size="238.4,41.6"
+          Id="Package\Send Journal Success Details Mail"
+          TopLeft="17.9000000000001,728.3" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="445.1,47.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="445.1,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="445.1,453.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="396.433333333333,557.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-259.333333333333,60.0000000000001"
+              Start="0,0"
+              End="-259.333333333333,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.1909814323608" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.1909814323608"
+                    Point2="0,24.1909814323608"
+                    Point3="-4,24.1909814323608" />
+                  <mssgle:LineSegment
+                    End="-255.333333333333,24.1909814323608" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-255.333333333333,24.1909814323608"
+                    Point2="-259.333333333333,24.1909814323608"
+                    Point3="-259.333333333333,28.1909814323608" />
+                  <mssgle:LineSegment
+                    End="-259.333333333333,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-137.666666666667,29.1909814323608,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="137.1,659.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,69.2"
+              Start="0,0"
+              End="0,61.7">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,61.7" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 6]"
+          TopLeft="493.766666666667,557.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-48.6666666666666,60.0000000000001"
+              Start="0,0"
+              End="-48.6666666666666,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.1909814323608" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.1909814323608"
+                    Point2="0,24.1909814323608"
+                    Point3="-4,24.1909814323608" />
+                  <mssgle:LineSegment
+                    End="-44.6666666666666,24.1909814323608" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-44.6666666666666,24.1909814323608"
+                    Point2="-48.6666666666666,24.1909814323608"
+                    Point3="-48.6666666666666,28.1909814323608" />
+                  <mssgle:LineSegment
+                    End="-48.6666666666666,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.4433333333333,29.1909814323608,48.22,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Specify Package parameter ConfigurationRunForDate to run for specific date&#xD;&#xA;Otherwise, system date is used."
+          ParentId="Package"
+          FontInfo="{assembly:Null}"
+          Size="432.8,60"
+          Id="4c9a76c1-d7ad-4338-9676-e87d0c52bd86"
+          TopLeft="316.7,719.1" />
+        <NodeLayout
+          Size="296.8,41.6"
+          Id="Package\Clear Work for RunFor Date Execute SQL Task"
+          TopLeft="296.7,310.3" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="445.1,250.3">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 7]"
+          TopLeft="445.1,351.9">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Create Extract for Email Data Flow Task">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Create Extract for Email Data Flow Task\Flat File Destination"
+          TopLeft="251,234.179245283019" />
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\Create Extract for Email Data Flow Task\OLE DB Source"
+          TopLeft="448,78" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Create Extract for Email Data Flow Task\Derived Column 1"
+          TopLeft="459.556603773585,161" />
+        <EdgeLayout
+          Id="Package\Create Extract for Email Data Flow Task.Paths[OLE DB Source Output]"
+          TopLeft="525.778301886793,119.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,41.4"
+              Start="0,0"
+              End="0,33.9">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.9" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Create Extract for Email Data Flow Task.Paths[Derived Column Output]"
+          TopLeft="527.556603773585,205">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-191.356603773585,29.179245283019"
+              Start="0,0"
+              End="-191.356603773585,21.679245283019">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.5896226415095" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.5896226415095"
+                    Point2="0,14.5896226415095"
+                    Point3="-4,14.5896226415095" />
+                  <mssgle:LineSegment
+                    End="-187.356603773585,14.5896226415095" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-187.356603773585,14.5896226415095"
+                    Point2="-191.356603773585,14.5896226415095"
+                    Point3="-191.356603773585,18.5896226415095" />
+                  <mssgle:LineSegment
+                    End="-191.356603773585,21.679245283019" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Create Extract for Email Data Flow Task\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Import Fundings into ETL Staging table">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="209.6,41.6"
+          Id="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination"
+          TopLeft="31.3333323068089,217.598113290199" />
+        <NodeLayout
+          Size="248.8,41.6"
+          Id="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source"
+          TopLeft="5.5,5.5" />
+        <EdgeLayout
+          Id="Package\Import Fundings into ETL Staging table.Paths[OLE DB Source Output]"
+          TopLeft="133.016666153404,47.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,170.498113290199"
+              Start="0,0"
+              End="0,162.998113290199">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,162.998113290199" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Import Fundings into ETL Staging table\Brokered Loan Fees OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Import Fundings into ETL Staging table\Staging OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <DtsEventHandler
+    design-time-name="Package\Perform LOS GL Import.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="236,41.6"
+          Id="Package\Perform LOS GL Import.EventHandlers[OnError]\Send OnError Journal Details Mail"
+          TopLeft="107,42" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
